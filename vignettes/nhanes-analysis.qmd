@@ -1,0 +1,433 @@
+---
+title: "Association Between BMI and Systolic Blood Pressure"
+author: "Yitian(Ethan) Chen"
+format:
+  html:
+    toc: true
+    embed-resources: true
+vignette: >
+  %\VignetteIndexEntry{Association Between BMI and Systolic Blood Pressure}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+## 1. Introduction
+
+For this project, I wanted to investigate whether higher BMI was associated with higher systolic blood pressure among adults aged 40–79. I also adjusted for age, sex, and race/ethnicity because these variables may be related to both BMI and blood pressure.
+
+## 2. Data Source
+
+I used the NHANES teaching dataset from the NHANES R package (version 2.1.0), originally based on survey data from the National Center for Health Statistics.
+
+I focused on adults aged 40–79 in the 2011–2012 survey cycle. Records coded as age 80 were excluded because ages of 80 and above are grouped together. I retained repeated participant IDs because they are part of the resampled teaching dataset.
+
+Data documentation: https://cran.r-project.org/package=NHANES
+
+```{r}
+#| warning: false
+#| message: false
+
+library(NHANES)
+library(dplyr)
+library(ggplot2)
+library(finalproject)
+
+nhanes <- NHANES::NHANES
+
+packageVersion("NHANES")
+dim(nhanes)
+```
+
+
+
+
+## 3. Data Preparation
+
+I renamed Gender to Sex to stay consistent with my proposal. I then filtered the data by survey year and age and selected the variables needed for my analysis.
+
+```{r}
+if (!"Sex" %in% names(nhanes)) {
+  nhanes$Sex <- nhanes$Gender
+}
+
+nhanes_subset <- nhanes |>
+  filter(SurveyYr == "2011_12",
+         Age >= 40,
+         Age <= 79)
+
+nhanes_subset <- nhanes_subset |>
+  select(ID, Age, Sex, Race1, BMI, BPSysAve)
+
+nrow(nhanes_subset)
+head(nhanes_subset)
+```
+
+After applying these conditions, I obtained 2,107 records for further analysis.
+
+
+## 4. Missing Data
+
+I checked the missing values in each analysis variable and used complete-case analysis so that both regression models would use the same records.
+
+```{r}
+variables <- c("Age", "Sex", "Race1", "BMI", "BPSysAve")
+
+missing_count <- colSums(
+  is.na(nhanes_subset[, variables])
+)
+
+missing_percent <- missing_count / nrow(nhanes_subset) * 100
+
+missing_table <- data.frame(
+  variable = variables,
+  missing = missing_count,
+  percent = round(missing_percent, 2)
+)
+
+missing_table
+```
+
+```{r}
+complete_rows <- complete.cases(
+  nhanes_subset[, variables]
+)
+
+nhanes_clean <- nhanes_subset[complete_rows, ]
+
+nhanes_excluded <- nhanes_subset[!complete_rows, ]
+
+nrow(nhanes_subset)
+nrow(nhanes_clean)
+nrow(nhanes_excluded)
+```
+
+```{r}
+nhanes_clean$Sex <- relevel(
+  factor(nhanes_clean$Sex), ref = "female"
+)
+
+nhanes_clean$Race1 <- relevel(
+  factor(nhanes_clean$Race1), ref = "White"
+)
+```
+
+I found that BMI and systolic blood pressure were the only two analysis variables with missing values. Of the 2,107 eligible records, 76 had at least one missing value and were excluded. This left 2,031 complete records for my analysis.
+
+
+### Comparison of Included and Excluded Records
+
+```{r}
+nhanes_subset$included <- ifelse(
+  complete_rows, "Included", "Excluded"
+)
+
+comparison <- nhanes_subset |>
+  group_by(included) |>
+  summarise(
+    n = n(),
+    mean_age = mean(Age, na.rm = TRUE),
+    mean_BMI = mean(BMI, na.rm = TRUE),
+    mean_BP = mean(BPSysAve, na.rm = TRUE)
+  )
+
+comparison
+```
+
+```{r}
+sex_comparison <- table(nhanes_subset$included,
+                        nhanes_subset$Sex)
+
+round(prop.table(sex_comparison, margin = 1) * 100, 2)
+
+race_comparison <- table(nhanes_subset$included,
+                         nhanes_subset$Race1)
+
+round(prop.table(race_comparison, margin = 1) * 100, 2)
+```
+
+
+The included and excluded groups had similar mean ages and available BMI values. However, I noticed that the excluded group had higher proportions of female and Black records. This suggests that the missing data may not be completely random.
+
+
+## 5. Descriptive Statistics
+
+I used the `numeric_summary()` function in my R package to summarize the continuous variables. For categorical variables, I calculated counts and percentages.
+
+```{r}
+age_summary <- numeric_summary(nhanes_clean$Age)
+bmi_summary <- numeric_summary(nhanes_clean$BMI)
+bp_summary <- numeric_summary(nhanes_clean$BPSysAve)
+
+summary_table <- rbind(
+  Age = age_summary,
+  BMI = bmi_summary,
+  BPSysAve = bp_summary
+)
+
+round(summary_table, 2)
+```
+
+```{r}
+table(nhanes_clean$Sex)
+
+round(prop.table(table(nhanes_clean$Sex)) * 100, 2)
+
+table(nhanes_clean$Race1)
+
+round(prop.table(table(nhanes_clean$Race1)) * 100, 2)
+```
+
+In my final analysis sample, the mean age was 55.97 years, the mean BMI was 29.31 kg/m², and the mean systolic blood pressure was 124.63 mmHg.
+
+The numbers of female and male records were quite similar. About 71% of the records were classified as White in the Race1 variable.
+
+
+## 6. Data Visualization
+
+I used histograms to examine the distributions of BMI and systolic blood pressure.
+
+```{r}
+ggplot(nhanes_clean, aes(x = BMI)) +
+  geom_histogram(binwidth = 2,
+                 fill = "steelblue",
+                 color = "white") +
+  labs(title = "Distribution of BMI",
+       x = "BMI (kg/m²)",
+       y = "Number of records") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(nhanes_clean, aes(x = BPSysAve)) +
+  geom_histogram(binwidth = 5,
+                 fill = "steelblue",
+                 color = "white") +
+  labs(title = "Distribution of Systolic Blood Pressure",
+       x = "Systolic blood pressure (mmHg)",
+       y = "Number of records") +
+  theme_minimal()
+```
+
+Both distributions are right-skewed. Most BMI values are between 20 and 35 kg/m², while most systolic blood pressure values are between 100 and 140 mmHg.
+
+I added a linear regression line and a LOESS curve to explore the relationship between BMI and systolic blood pressure.
+
+```{r}
+ggplot(nhanes_clean, aes(x = BMI, y = BPSysAve)) +
+  geom_point(alpha = 0.2) +
+  geom_smooth(method = "lm",
+              formula = y ~ x,
+              color = "blue",
+              se = FALSE) +
+  geom_smooth(method = "loess",
+              formula = y ~ x,
+              color = "red",
+              linetype = "dashed",
+              se = FALSE) +
+  labs(title = "BMI and Systolic Blood Pressure",
+       subtitle = "Blue: linear fit; Red: LOESS smooth",
+       x = "BMI (kg/m²)",
+       y = "Systolic blood pressure (mmHg)") +
+  theme_minimal()
+```
+
+I observed a weak positive association between BMI and systolic blood pressure. The LOESS curve becomes steeper at higher BMI values, but there are fewer records in this range.
+
+
+## 7. Statistical Analysis
+
+### Unadjusted Linear Regression
+
+I started with a simple linear regression model. I divided BMI by 5 to estimate the difference in mean systolic blood pressure associated with a five-unit increase in BMI.
+
+```{r}
+nhanes_clean$BMI5 <- nhanes_clean$BMI / 5
+
+model1 <- lm(BPSysAve ~ BMI5,
+             data = nhanes_clean)
+
+summary(model1)
+
+confint(model1)
+```
+
+### Adjusted Linear Regression
+
+I then adjusted for age, sex, and race/ethnicity using the same complete-case sample.
+
+```{r}
+model2 <- lm(BPSysAve ~ BMI5 + Age + Sex + Race1,
+             data = nhanes_clean)
+
+summary(model2)
+
+confint(model2)
+```
+
+### Comparison of the Two Models
+
+```{r}
+estimate1 <- coef(model1)["BMI5"]
+estimate2 <- coef(model2)["BMI5"]
+
+ci1 <- confint(model1)["BMI5", ]
+ci2 <- confint(model2)["BMI5", ]
+
+results <- data.frame(
+  Model = c("Unadjusted", "Adjusted"),
+  Estimate = c(estimate1, estimate2),
+  Lower_CI = c(ci1[1], ci2[1]),
+  Upper_CI = c(ci1[2], ci2[2])
+)
+
+results[, 2:4] <- round(results[, 2:4], 3)
+
+results
+```
+
+In the unadjusted model, a five-unit increase in BMI was associated with 1.10 mmHg higher mean systolic blood pressure (95% CI: 0.51–1.68).
+
+After adjustment, the estimate decreased to 0.96 mmHg (95% CI: 0.40–1.53). The association remained positive but was relatively small. The adjusted model explained about 9.9% of the variation in systolic blood pressure.
+These are conventional linear regression confidence intervals.
+
+
+## 8. Model Diagnostics
+
+I used diagnostic plots to check the assumptions of my adjusted linear regression model.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 7
+
+old_par <- par(mfrow = c(2, 2))
+
+plot(model2, which = c(1, 2, 3, 5))
+
+par(old_par)
+```
+
+The residuals are mostly centered around zero. However, the upper tail of the Q-Q plot deviates from the reference line, and the Scale-Location plot suggests increasing residual variance. This indicates that the normality and constant variance assumptions are not fully satisfied.
+
+
+### Influential Observations
+
+I used Cook's distance with a threshold of 4/n to identify potentially influential records.
+
+```{r}
+cook <- cooks.distance(model2)
+
+cutoff <- 4 / nrow(nhanes_clean)
+
+sum(cook > cutoff)
+
+max(cook)
+```
+
+```{r}
+top_rows <- order(cook, decreasing = TRUE)[1:5]
+
+influential_records <- nhanes_clean[top_rows, ]
+
+influential_records$Cooks_distance <- cook[top_rows]
+
+influential_records
+```
+
+There were 117 records above the screening threshold, with a maximum Cook's distance of 0.031. Some had unusually high BMI or blood pressure values. I kept these records because I had no evidence that they were incorrect.
+
+## 9. Interaction Analysis
+
+I also wanted to see whether the association differed by sex, so I added a BMI-by-sex interaction term to the adjusted model.
+
+```{r}
+model3 <- lm(BPSysAve ~ BMI5 * Sex + Age + Race1,
+             data = nhanes_clean)
+
+summary(model3)
+
+confint(model3)
+```
+
+I compared the two models using an F-test.
+
+```{r}
+anova(model2, model3)
+```
+
+### BMI Association by Sex
+
+Since female is the reference group, I obtained the male slope by adding the interaction coefficient to the female slope.
+
+```{r}
+female_slope <- coef(model3)["BMI5"]
+
+male_slope <- female_slope +
+  coef(model3)["BMI5:Sexmale"]
+
+slope_table <- data.frame(
+  Sex = c("Female", "Male"),
+  Estimate = c(female_slope, male_slope)
+)
+
+slope_table$Estimate <- round(slope_table$Estimate, 3)
+
+slope_table
+```
+
+I also created a scatterplot with separate unadjusted
+regression lines for males and females to visually
+compare their relationships between BMI and blood pressure.
+
+
+```{r}
+ggplot(nhanes_clean,
+       aes(x = BMI, y = BPSysAve, color = Sex)) +
+  geom_point(alpha = 0.15) +
+  geom_smooth(method = "lm",
+              formula = y ~ x,
+              se = FALSE) +
+  labs(title = "BMI and Blood Pressure by Sex",
+       subtitle = "Unadjusted regression lines",
+       x = "BMI (kg/m²)",
+       y = "Systolic blood pressure (mmHg)",
+       color = "Sex") +
+  theme_minimal()
+```
+
+
+The adjusted estimates were 1.274 mmHg for females and 0.445 mmHg for males per five-unit increase in BMI. Although the female estimate was larger, the interaction was not statistically significant under the usual linear regression assumptions (p = 0.163). I therefore kept the model without the interaction as my main model.
+
+
+## 10. Discussion
+
+I found that the association between BMI and systolic blood pressure remained positive after adjustment, but the estimated difference was small.
+
+BMI alone explained less than 1% of the variation in blood pressure. Even after adding age, sex, and race/ethnicity, the R-squared was only about 0.10. Other factors not included in my model may help explain this variation.
+
+The LOESS curve also suggests that a single linear slope may not fully capture the relationship at higher BMI values.
+
+
+## 11. Limitations
+
+First, NHANES is cross-sectional, so my results describe an association rather than a causal relationship.
+
+Second, I did not adjust for factors such as diet, smoking, physical activity, or blood pressure medication. Residual confounding is possible.
+
+Third, complete-case analysis may introduce selection bias because the included and excluded groups differed in their demographic characteristics.
+
+Finally, the teaching dataset contains repeated participant IDs. My models assume independent observations and do not account for the original survey design. The diagnostic plots also suggest departures from normality and constant variance. Therefore, the confidence intervals and p-values should be interpreted cautiously.
+
+For future work, I would consider additional covariates and use the original NHANES survey data with appropriate survey methods.
+
+
+## 12. Conclusion
+
+In this analysis, I found a small positive association between BMI and systolic blood pressure after adjusting for age, sex, and race/ethnicity. The exploratory interaction analysis did not provide sufficient evidence that this association differed by sex.
+
+These results should be interpreted as associations within the NHANES teaching dataset rather than causal effects.
+
+## AI assistance
+
+For this project,  I chose to study BMI and blood pressure in NHANES and compare
+foodborne and waterborne outbreak sizes. I approved the proposed analyses and used ChatGPT to review my final project proposal. It helped me to point out anything in the research questions or analysis plans that needs correcting. Also help me tidy up the R code and improve the grammar after I revise the content.
+

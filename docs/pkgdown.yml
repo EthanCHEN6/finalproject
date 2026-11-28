@@ -2,10 +2,12 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  cdc-analysis: cdc-analysis.html
   instructions: instructions.html
+  nhanes-analysis: nhanes-analysis.html
   proposal: proposal.html
   stubs: stubs.html
-last_built: 2026-11-21T00:05Z
+last_built: 2026-11-28T03:40Z
 urls:
   reference: https://EthanCHEN6.github.io/finalproject/reference
   article: https://EthanCHEN6.github.io/finalproject/articles

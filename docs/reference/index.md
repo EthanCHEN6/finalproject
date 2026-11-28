@@ -9,5 +9,7 @@
 - [`gunleg`](https://EthanCHEN6.github.io/finalproject/reference/gunleg.md)
   : data from RAND corporation on historical record of state
   legislatures actions on firearms control
+- [`numeric_summary()`](https://EthanCHEN6.github.io/finalproject/reference/numeric_summary.md)
+  : Summarize a numeric variable
 - [`waterborne`](https://EthanCHEN6.github.io/finalproject/reference/waterborne.md)
   : data from CDC on waterborne and foodborne illness events

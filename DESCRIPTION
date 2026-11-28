@@ -6,12 +6,22 @@ Authors@R:
            family = "Chen",
            role = c("aut", "cre"),
            email = "ethanchen@hsph.harvard.edu")
-Description: A proposal for an individual BST260 final project. The planned
-    analyses concern BMI and blood pressure in NHANES and foodborne and
-    waterborne outbreak sizes in CDC data. Includes the course datasets
-    and a pkgdown website.
+Description: An individual BST260 final project examining the association
+    between BMI and systolic blood pressure in NHANES and comparing
+    foodborne and waterborne outbreak sizes in CDC data. Includes
+    reusable R functions, course datasets, and analysis vignettes.
 Depends: R (>= 4.5.0)
-Suggests: knitr, rmarkdown, pkgdown, quarto
+Imports:
+    stats
+Suggests:
+    knitr,
+    rmarkdown,
+    pkgdown,
+    quarto,
+    NHANES (>= 2.1.0),
+    dplyr,
+    ggplot2,
+    tidyr
 License: MIT + file LICENSE
 VignetteBuilder: quarto
 Encoding: UTF-8

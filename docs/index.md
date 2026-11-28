@@ -2,12 +2,17 @@
 
 Yitian(Ethan) Chen · BST260 · Fall 2026
 
-For my final project, I plan to study BMI and systolic blood pressure in
-NHANES and compare foodborne and waterborne outbreak sizes in CDC data.
-The proposal describes the questions, datasets, and analyses I plan to
-use.
+For my final project, I studied the association between BMI and systolic
+blood pressure using NHANES data. I also compared foodborne and
+waterborne outbreak sizes using CDC data.
+
+## Project articles
 
 - [Proposal](https://EthanCHEN6.github.io/finalproject/articles/proposal.html)
+- [NHANES
+  Analysis](https://EthanCHEN6.github.io/finalproject/articles/nhanes-analysis.html)
+- [CDC Outbreak
+  Analysis](https://EthanCHEN6.github.io/finalproject/articles/cdc-analysis.html)
 - [Project website](https://EthanCHEN6.github.io/finalproject/)
 
 ## Install
@@ -36,5 +41,4 @@ GitHub Pages publishes the `docs/` folder on `main`.
 
 This repository is forked from [Vincent Carey’s BST260
 template](https://github.com/vjcitn/bst260project-template). It retains
-the course datasets, instructions, and project suggestions. My proposal
-is in `vignettes/proposal.qmd`.
+the course datasets, instructions, and project suggestions.

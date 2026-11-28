@@ -13,8 +13,14 @@ articles:
 - title: Project proposal
   contents:
   - proposal
+
+- title: Data analysis
+  contents:
+  - nhanes-analysis
+  - cdc-analysis
+
 - title: Course guidance
-  desc: Original instructions and suggestions by Vincent Carey.
   contents:
   - instructions
   - stubs
+  

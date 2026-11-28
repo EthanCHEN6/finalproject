@@ -1,7 +1,9 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://EthanCHEN6.github.io/finalproject/404.html</loc></url>
+<url><loc>https://EthanCHEN6.github.io/finalproject/articles/cdc-analysis.html</loc></url>
 <url><loc>https://EthanCHEN6.github.io/finalproject/articles/index.html</loc></url>
 <url><loc>https://EthanCHEN6.github.io/finalproject/articles/instructions.html</loc></url>
+<url><loc>https://EthanCHEN6.github.io/finalproject/articles/nhanes-analysis.html</loc></url>
 <url><loc>https://EthanCHEN6.github.io/finalproject/articles/proposal.html</loc></url>
 <url><loc>https://EthanCHEN6.github.io/finalproject/articles/stubs.html</loc></url>
 <url><loc>https://EthanCHEN6.github.io/finalproject/authors.html</loc></url>
@@ -12,6 +14,7 @@
 <url><loc>https://EthanCHEN6.github.io/finalproject/reference/cdcmurd.html</loc></url>
 <url><loc>https://EthanCHEN6.github.io/finalproject/reference/gunleg.html</loc></url>
 <url><loc>https://EthanCHEN6.github.io/finalproject/reference/index.html</loc></url>
+<url><loc>https://EthanCHEN6.github.io/finalproject/reference/numeric_summary.html</loc></url>
 <url><loc>https://EthanCHEN6.github.io/finalproject/reference/waterborne.html</loc></url>
 </urlset>
 

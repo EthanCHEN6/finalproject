@@ -2,12 +2,17 @@
 
 Yitian(Ethan) Chen · BST260 · Fall 2026
 
-For my final project, I plan to study BMI and systolic blood pressure in
-NHANES and compare foodborne and waterborne outbreak sizes in CDC data.
-The proposal describes the questions, datasets, and analyses I plan to
-use.
+For my final project, I studied the association between BMI and systolic
+blood pressure using NHANES data. I also compared foodborne and
+waterborne outbreak sizes using CDC data.
+
+## Project articles
 
 - [Proposal](https://EthanCHEN6.github.io/finalproject/articles/proposal.html)
+- [NHANES
+  Analysis](https://EthanCHEN6.github.io/finalproject/articles/nhanes-analysis.html)
+- [CDC Outbreak
+  Analysis](https://EthanCHEN6.github.io/finalproject/articles/cdc-analysis.html)
 - [Project website](https://EthanCHEN6.github.io/finalproject/)
 
 ## Install
@@ -36,8 +41,7 @@ GitHub Pages publishes the `docs/` folder on `main`.
 
 This repository is forked from [Vincent Carey’s BST260
 template](https://github.com/vjcitn/bst260project-template). It retains
-the course datasets, instructions, and project suggestions. My proposal
-is in `vignettes/proposal.qmd`.
+the course datasets, instructions, and project suggestions.
 
 # Package index
 
@@ -50,6 +54,8 @@ is in `vignettes/proposal.qmd`.
 - [`gunleg`](https://EthanCHEN6.github.io/finalproject/reference/gunleg.md)
   : data from RAND corporation on historical record of state
   legislatures actions on firearms control
+- [`numeric_summary()`](https://EthanCHEN6.github.io/finalproject/reference/numeric_summary.md)
+  : Summarize a numeric variable
 - [`waterborne`](https://EthanCHEN6.github.io/finalproject/reference/waterborne.md)
   : data from CDC on waterborne and foodborne illness events
 
@@ -63,9 +69,14 @@ is in `vignettes/proposal.qmd`.
   BMI and blood pressure in NHANES, and foodborne and waterborne
   outbreak sizes.
 
-### Course guidance
+### Data analysis
 
-Original instructions and suggestions by Vincent Carey.
+- [Association Between BMI and Systolic Blood
+  Pressure](https://EthanCHEN6.github.io/finalproject/articles/nhanes-analysis.md):
+- [Comparison of Foodborne and Waterborne Outbreak
+  Sizes](https://EthanCHEN6.github.io/finalproject/articles/cdc-analysis.md):
+
+### Course guidance
 
 - [Instructions for BST260 projects,
   2026](https://EthanCHEN6.github.io/finalproject/articles/instructions.md):
