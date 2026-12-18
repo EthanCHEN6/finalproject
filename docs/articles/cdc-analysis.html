@@ -63,10 +63,14 @@
 
 
 
-    <section class="level2"><h2 id="introduction">1. Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
+    <section class="level2"><h2 id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
 </h2>
-<p>For the second part of my final project, I wanted to compare the number of reported illnesses per outbreak between foodborne and waterborne outbreaks.</p>
-<p>I focused on single-state outbreaks in the United States from 2009 to 2019 and considered year and region in my analysis.</p>
+<p>I wanted to compare the number of illnesses per outbreak between foodborne and waterborne outbreaks. I used CDC data on 10,018 reported single-state outbreaks in the United States from 2009 to 2019.</p>
+<p>After adjusting for year and region, I found that the geometric mean number of illnesses per outbreak was about 25% lower for waterborne outbreaks than for foodborne outbreaks. I also noticed that waterborne outbreaks were more common during the summer, especially in July.</p>
+</section><section class="level2"><h2 id="introduction">1. Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
+</h2>
+<p>Foodborne outbreaks were reported much more frequently than waterborne outbreaks in the CDC data. I was curious whether foodborne outbreaks also tended to be larger.</p>
+<p>To answer this question, I used the number of reported illnesses per outbreak as a measure of outbreak size.</p>
 </section><section class="level2"><h2 id="data-source">2. Data Source<a class="anchor" aria-label="anchor" href="#data-source"></a>
 </h2>
 <p>I used the waterborne dataset provided in the course template. The original data come from the CDC National Outbreak Reporting System (NORS).</p>
@@ -74,7 +78,7 @@
 <p>Although the dataset is called waterborne, it includes several transmission modes. Each record represents a reported outbreak.</p>
 <p><a href="https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data" class="external-link">CDC NORS data and documentation</a></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://EthanCHEN6.github.io/finalproject/">finalproject</a></span><span class="op">)</span></span>
@@ -82,7 +86,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"waterborne"</span>, package <span class="op">=</span> <span class="st">"finalproject"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">waterborne</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 66713</code></pre>
 </div>
 </div>
@@ -92,16 +96,16 @@
 </h3>
 <p>The original data are stored as a list. I converted the list into a data frame to make it easier to filter and summarize the records.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreaks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="va">waterborne</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">outbreaks</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 66713    23</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">outbreaks</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code> [1] ":id"                          ":version"
  [3] ":created_at"                  ":updated_at"
  [5] "year"                         "month"
@@ -117,12 +121,12 @@
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreaks</span> <span class="op">&lt;-</span> <span class="va">outbreaks</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">month</span>, <span class="va">state</span>, <span class="va">primary_mode</span>, <span class="va">illnesses</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">outbreaks</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 5
   year  month state      primary_mode illnesses
   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;        &lt;chr&gt;
@@ -133,9 +137,9 @@
 5 1971  6     Oregon     Water        200
 6 1971  6     Vermont    Water        3        </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">outbreaks</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>tibble [66,713 × 5] (S3: tbl_df/tbl/data.frame)
  $ year        : chr [1:66713] "1971" "1971" "1971" "1971" ...
  $ month       : chr [1:66713] "2" "6" "6" "6" ...
@@ -148,7 +152,7 @@
 </h3>
 <p>Year, month, and illnesses were stored as character variables. I converted them to numeric values.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreaks</span> <span class="op">&lt;-</span> <span class="va">outbreaks</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
 <span>    year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span>,</span>
@@ -159,25 +163,25 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">outbreaks</span><span class="op">$</span><span class="va">year</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
    1971    2009    2014    2013    2018    2023 </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">outbreaks</span><span class="op">$</span><span class="va">month</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
   1.000   2.000   5.000   5.692   9.000  12.000 </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">outbreaks</span><span class="op">$</span><span class="va">illnesses</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>     Min.   1st Qu.    Median      Mean   3rd Qu.      Max.
      2.00      5.00     14.00     33.25     30.00 403000.00 </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreaks</span><span class="op">$</span><span class="va">primary_mode</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
                                    Animal contact
                                               655
@@ -197,17 +201,17 @@ Environmental contamination other than food/water
 </h3>
 <p>I selected outbreaks from 2009 to 2019 and retained only Food and Water as the primary transmission modes.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreak_period</span> <span class="op">&lt;-</span> <span class="va">outbreaks</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&gt;=</span> <span class="fl">2009</span>, <span class="va">year</span> <span class="op">&lt;=</span> <span class="fl">2019</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outbreak_period</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 41247</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_period</span><span class="op">$</span><span class="va">primary_mode</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
                                    Animal contact
                                               464
@@ -224,17 +228,17 @@ Environmental contamination other than food/water
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb23"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreak_subset</span> <span class="op">&lt;-</span> <span class="va">outbreak_period</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">primary_mode</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Food"</span>, <span class="st">"Water"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outbreak_subset</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 10523</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb25"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_subset</span><span class="op">$</span><span class="va">primary_mode</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
  Food Water
  9434  1089 </code></pre>
@@ -245,78 +249,13 @@ Environmental contamination other than food/water
 </h3>
 <p>I checked the recorded locations before restricting my analysis to the 50 states and Washington, DC.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb27"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">location_counts</span> <span class="op">&lt;-</span> <span class="va">outbreak_subset</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">state</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">location_counts</span>, n <span class="op">=</span> <span class="cn">Inf</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 53 × 2
-   state                    n
-   &lt;chr&gt;                &lt;int&gt;
- 1 California            1038
- 2 Ohio                   797
- 3 Florida                755
- 4 Illinois               602
- 5 Minnesota              576
- 6 New York               550
- 7 Washington             410
- 8 Multistate             405
- 9 Michigan               372
-10 Texas                  353
-11 Colorado               347
-12 Wisconsin              312
-13 Maryland               254
-14 Kansas                 246
-15 Arizona                240
-16 Oregon                 225
-17 Pennsylvania           225
-18 Virginia               213
-19 Georgia                210
-20 Tennessee              206
-21 Connecticut            189
-22 Massachusetts          171
-23 Utah                   157
-24 South Carolina         143
-25 Iowa                   106
-26 New Jersey             101
-27 Puerto Rico            100
-28 North Carolina          99
-29 Hawaii                  98
-30 Indiana                 83
-31 Missouri                83
-32 Rhode Island            79
-33 Idaho                   63
-34 Kentucky                61
-35 Louisiana               59
-36 New Mexico              58
-37 Alabama                 57
-38 Alaska                  55
-39 North Dakota            49
-40 Nevada                  46
-41 Oklahoma                38
-42 New Hampshire           37
-43 Nebraska                35
-44 Arkansas                33
-45 West Virginia           31
-46 Wyoming                 28
-47 Montana                 27
-48 Maine                   25
-49 Vermont                 23
-50 Mississippi             16
-51 South Dakota            14
-52 District of Columbia    13
-53 Delaware                10</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb29"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">other_locations</span> <span class="op">&lt;-</span> <span class="va">outbreak_subset</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">state</span><span class="op">)</span> <span class="op">|</span> <span class="op">!</span><span class="va">state</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">state.name</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">state</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">other_locations</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 2
   state                    n
   &lt;chr&gt;                &lt;int&gt;
@@ -329,9 +268,9 @@ Environmental contamination other than food/water
 </h3>
 <p>I excluded multistate outbreaks and outbreaks outside the 50 states and Washington, DC.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb31"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreak_subset</span> <span class="op">&lt;-</span> <span class="va">outbreak_subset</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>location_group <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>location_group <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case_when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">state</span><span class="op">)</span> <span class="op">~</span> <span class="st">"Missing location"</span>,</span>
 <span>    <span class="va">state</span> <span class="op">==</span> <span class="st">"Multistate"</span> <span class="op">~</span> <span class="st">"Multistate"</span>,</span>
 <span>    <span class="va">state</span> <span class="op">==</span> <span class="st">"Puerto Rico"</span> <span class="op">~</span> <span class="st">"Territory"</span>,</span>
@@ -340,15 +279,15 @@ Environmental contamination other than food/water
 <span>  <span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_subset</span><span class="op">$</span><span class="va">location_group</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
   Included Multistate  Territory
      10018        405        100 </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb33"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_subset</span><span class="op">$</span><span class="va">location_group</span>,</span>
 <span>      <span class="va">outbreak_subset</span><span class="op">$</span><span class="va">primary_mode</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
              Food Water
   Included   8933  1085
@@ -357,17 +296,17 @@ Environmental contamination other than food/water
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb35"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreak_single</span> <span class="op">&lt;-</span> <span class="va">outbreak_subset</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">location_group</span> <span class="op">==</span> <span class="st">"Included"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 10018</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb37"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">$</span><span class="va">primary_mode</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
  Food Water
  8933  1085 </code></pre>
@@ -375,7 +314,7 @@ Environmental contamination other than food/water
 </div>
 <p>I used the four regions in R’s state.region dataset and assigned the District of Columbia to the South.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb39"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">region_map</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">state.region</span><span class="op">)</span>,</span>
 <span>                       <span class="va">state.name</span><span class="op">)</span></span>
 <span></span>
@@ -391,21 +330,10 @@ Environmental contamination other than food/water
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">$</span><span class="va">region</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
 North Central     Northeast         South          West
          3275          1400          2551          2792 </code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb41"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">$</span><span class="va">region</span>,</span>
-<span>      <span class="va">outbreak_single</span><span class="op">$</span><span class="va">primary_mode</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-                Food Water
-  North Central 2885   390
-  Northeast     1227   173
-  South         2202   349
-  West          2619   173</code></pre>
 </div>
 </div>
 <p>I excluded 405 multistate outbreaks and 100 outbreaks in Puerto Rico. No records had missing locations, leaving 10,018 eligible outbreaks.</p>
@@ -413,7 +341,7 @@ North Central     Northeast         South          West
 </h2>
 <p>I checked for missing values and nonpositive illness counts before creating the analysis dataset.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb43"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">missing_counts</span> <span class="op">&lt;-</span> <span class="va">outbreak_single</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">month</span>, <span class="va">state</span>, <span class="va">primary_mode</span>, <span class="va">illnesses</span>, <span class="va">region</span><span class="op">)</span>,</span>
@@ -421,7 +349,7 @@ North Central     Northeast         South          West
 <span>  <span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">missing_counts</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 6
    year month state primary_mode illnesses region
   &lt;int&gt; &lt;int&gt; &lt;int&gt;        &lt;int&gt;     &lt;int&gt;  &lt;int&gt;
@@ -429,19 +357,19 @@ North Central     Northeast         South          West
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb45"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">$</span><span class="va">illnesses</span> <span class="op">&lt;=</span> <span class="fl">0</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 0</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb47"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="va">outbreak_single</span><span class="op">$</span><span class="va">month</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fl">1</span><span class="op">:</span><span class="fl">12</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 0</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb49"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb45"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">$</span><span class="va">illnesses</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
    2.00    3.00    7.00   16.03   16.00 1341.00 </code></pre>
 </div>
@@ -450,7 +378,7 @@ North Central     Northeast         South          West
 </h3>
 <p>I retained records with positive illness counts and complete values for the variables used in my regression model.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb51"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreak_clean</span> <span class="op">&lt;-</span> <span class="va">outbreak_single</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span>,</span>
 <span>         <span class="va">illnesses</span> <span class="op">&gt;</span> <span class="fl">0</span>,</span>
@@ -460,17 +388,17 @@ North Central     Northeast         South          West
 <span>         <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outbreak_clean</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 10018</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb53"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outbreak_clean</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 0</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb55"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb51"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_clean</span><span class="op">$</span><span class="va">primary_mode</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
  Food Water
  8933  1085 </code></pre>
@@ -483,7 +411,7 @@ North Central     Northeast         South          West
 </h3>
 <p>I used the numeric_summary() function from my R package to compare outbreak sizes between the two groups.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb57"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb53"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">food_size</span> <span class="op">&lt;-</span> <span class="va">outbreak_clean</span><span class="op">$</span><span class="va">illnesses</span><span class="op">[</span></span>
 <span>  <span class="va">outbreak_clean</span><span class="op">$</span><span class="va">primary_mode</span> <span class="op">==</span> <span class="st">"Food"</span></span>
 <span><span class="op">]</span></span>
@@ -503,7 +431,7 @@ North Central     Northeast         South          West
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">size_summary</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <table class="table caption-top">
 <thead><tr class="header">
 <th style="text-align: left;">Mode</th>
@@ -548,12 +476,12 @@ North Central     Northeast         South          West
 </h3>
 <p>I summarized the number of reported outbreaks by year, region, and month.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb58"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb54"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">year_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">$</span><span class="va">year</span>,</span>
 <span>                     <span class="va">outbreak_single</span><span class="op">$</span><span class="va">primary_mode</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">year_counts</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
        Food Water
   2009  645    51
@@ -572,12 +500,12 @@ North Central     Northeast         South          West
 </section><section class="level3"><h3 id="outbreak-counts-by-region">Outbreak Counts by Region<a class="anchor" aria-label="anchor" href="#outbreak-counts-by-region"></a>
 </h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb60"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">region_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">$</span><span class="va">region</span>,</span>
 <span>                       <span class="va">outbreak_single</span><span class="op">$</span><span class="va">primary_mode</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">region_counts</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
                 Food Water
   North Central 2885   390
@@ -589,13 +517,13 @@ North Central     Northeast         South          West
 </section><section class="level3"><h3 id="outbreak-counts-by-month">Outbreak Counts by Month<a class="anchor" aria-label="anchor" href="#outbreak-counts-by-month"></a>
 </h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb62"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb58"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">month_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_single</span><span class="op">$</span><span class="va">month</span>,</span>
 <span>                      <span class="va">outbreak_single</span><span class="op">$</span><span class="va">primary_mode</span>,</span>
 <span>                      useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">month_counts</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
      Food Water
   1   731    50
@@ -618,7 +546,7 @@ North Central     Northeast         South          West
 </h3>
 <p>I used a boxplot with a log scale to compare outbreak sizes because the illness counts cover a wide range.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb64"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">outbreak_clean</span>,</span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">primary_mode</span>, y <span class="op">=</span> <span class="va">illnesses</span>,</span>
 <span>           fill <span class="op">=</span> <span class="va">primary_mode</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -629,9 +557,9 @@ North Central     Northeast         South          West
 <span>       y <span class="op">=</span> <span class="st">"Number of illnesses (log scale)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
-<figure><p><img src="cdc-analysis_files/figure-html/unnamed-chunk-19-1.png" width="672"></p>
+<figure><p><img src="cdc-analysis_files/figure-html/unnamed-chunk-18-1.png" width="672"></p>
 </figure>
 </div>
 </div>
@@ -641,7 +569,7 @@ North Central     Northeast         South          West
 </h3>
 <p>I plotted the annual number of reported outbreaks to examine changes over time.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb65"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb61"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">yearly_data</span> <span class="op">&lt;-</span> <span class="va">outbreak_single</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">primary_mode</span><span class="op">)</span></span>
 <span></span>
@@ -655,9 +583,9 @@ North Central     Northeast         South          West
 <span>       y <span class="op">=</span> <span class="st">"Number of outbreaks"</span>,</span>
 <span>       color <span class="op">=</span> <span class="st">"Transmission mode"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
-<figure><p><img src="cdc-analysis_files/figure-html/unnamed-chunk-20-1.png" width="672"></p>
+<figure><p><img src="cdc-analysis_files/figure-html/unnamed-chunk-19-1.png" width="672"></p>
 </figure>
 </div>
 </div>
@@ -667,7 +595,7 @@ North Central     Northeast         South          West
 </h3>
 <p>Since the data contain year and month but not an exact date, I used the first day of each month as a time index.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb66"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">monthly_data</span> <span class="op">&lt;-</span> <span class="va">outbreak_single</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">month</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fl">1</span><span class="op">:</span><span class="fl">12</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>month_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span></span>
@@ -696,27 +624,118 @@ North Central     Northeast         South          West
 <span>       y <span class="op">=</span> <span class="st">"Number of outbreaks"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
-<figure><p><img src="cdc-analysis_files/figure-html/unnamed-chunk-21-1.png" width="672"></p>
+<figure><p><img src="cdc-analysis_files/figure-html/unnamed-chunk-20-1.png" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>I observed a clear seasonal pattern in waterborne outbreaks, with more reports during the summer months, especially July. Foodborne outbreaks fluctuated throughout the year but showed a less consistent seasonal pattern.</p>
+</section><section class="level3"><h3 id="additional-analysis-harmonic-regression">Additional Analysis: Harmonic Regression<a class="anchor" aria-label="anchor" href="#additional-analysis-harmonic-regression"></a>
+</h3>
+<p>Following Professor Carey’s suggestion, I explored harmonic regression to better understand the seasonal pattern of waterborne outbreaks.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb63"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">wat</span> <span class="op">&lt;-</span> <span class="va">monthly_data</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">primary_mode</span> <span class="op">==</span> <span class="st">"Water"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">month_date</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">wat</span><span class="op">$</span><span class="va">numo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">wat</span><span class="op">$</span><span class="va">month_date</span>, <span class="st">"%m"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">wat</span><span class="op">$</span><span class="va">numd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">wat</span><span class="op">$</span><span class="va">month_date</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">wat</span><span class="op">$</span><span class="va">numy</span> <span class="op">&lt;-</span> <span class="va">wat</span><span class="op">$</span><span class="va">numd</span> <span class="op">/</span> <span class="fl">365.25</span> <span class="op">+</span> <span class="fl">1970</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">wat</span><span class="op">)</span></span></code></pre></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 132</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb65"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">wat</span><span class="op">)</span></span></code></pre></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 6
+  primary_mode month_date     n  numo  numd  numy
+  &lt;fct&gt;        &lt;date&gt;     &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 Water        2009-01-01     0     1 14245 2009.
+2 Water        2009-02-01     3     2 14276 2009.
+3 Water        2009-03-01     6     3 14304 2009.
+4 Water        2009-04-01     6     4 14335 2009.
+5 Water        2009-05-01     4     5 14365 2009.
+6 Water        2009-06-01     6     6 14396 2009.</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb67"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">H3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">wat</span>, <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span></span>
+<span>  <span class="va">cbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">*</span> <span class="va">k</span> <span class="op">*</span> <span class="va">numo</span> <span class="op">/</span> <span class="fl">12</span><span class="op">)</span>,</span>
+<span>          <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">cos</a></span><span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">*</span> <span class="va">k</span> <span class="op">*</span> <span class="va">numo</span> <span class="op">/</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">m3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="va">n</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span> <span class="op">~</span> <span class="va">numy</span> <span class="op">+</span> <span class="va">H3</span>, data <span class="op">=</span> <span class="va">wat</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">m3</span><span class="op">)</span></span></code></pre></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = log(n + 1) ~ numy + H3, data = wat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max
+-1.57561 -0.25424  0.03452  0.32990  0.82400
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept) -187.49033   25.25969  -7.423 1.60e-11 ***
+numy           0.09405    0.01254   7.501 1.06e-11 ***
+H31           -0.17207    0.05624  -3.060  0.00272 **
+H32           -0.61564    0.05611 -10.971  &lt; 2e-16 ***
+H33            0.26765    0.05613   4.768 5.12e-06 ***
+H34            0.03261    0.05611   0.581  0.56221
+H35           -0.18172    0.05611  -3.239  0.00154 **
+H36            0.02276    0.05611   0.406  0.68572
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.4558 on 124 degrees of freedom
+Multiple R-squared:  0.6387,    Adjusted R-squared:  0.6183
+F-statistic: 31.31 on 7 and 124 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb69"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">wat</span><span class="op">$</span><span class="va">month_date</span>, <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="va">wat</span><span class="op">$</span><span class="va">n</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Year"</span>,</span>
+<span>     ylab <span class="op">=</span> <span class="st">"log(Number of outbreaks + 1)"</span>,</span>
+<span>     main <span class="op">=</span> <span class="st">"Harmonic Regression for Waterborne Outbreaks"</span>,</span>
+<span>     pch <span class="op">=</span> <span class="fl">16</span>,</span>
+<span>     col <span class="op">=</span> <span class="st">"gray50"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">wat</span><span class="op">$</span><span class="va">month_date</span>, <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted</a></span><span class="op">(</span><span class="va">m3</span><span class="op">)</span>,</span>
+<span>      col <span class="op">=</span> <span class="st">"blue"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+</details><div class="cell-output-display">
+<div>
+<figure><p><img src="cdc-analysis_files/figure-html/unnamed-chunk-23-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The fitted curve shows a clear seasonal pattern, with more waterborne outbreaks in the summer, especially in July. This is consistent with what I observed earlier. The model explained about 64% of the variation in log(n + 1).</p>
 </section></section><section class="level2"><h2 id="statistical-analysis">7. Statistical Analysis<a class="anchor" aria-label="anchor" href="#statistical-analysis"></a>
 </h2>
 <section class="level3"><h3 id="log-transformation">Log Transformation<a class="anchor" aria-label="anchor" href="#log-transformation"></a>
 </h3>
 <p>Since outbreak sizes were right-skewed, I used the natural log of illness counts as the outcome in my regression model.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb67"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreak_clean</span><span class="op">$</span><span class="va">log_illnesses</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span></span>
 <span>  <span class="va">outbreak_clean</span><span class="op">$</span><span class="va">illnesses</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">outbreak_clean</span><span class="op">$</span><span class="va">log_illnesses</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
  0.6931  1.0986  1.9459  2.0585  2.7726  7.2012 </code></pre>
 </div>
@@ -725,13 +744,13 @@ North Central     Northeast         South          West
 </h3>
 <p>I adjusted for year and region because reporting practices and outbreak characteristics may differ across time and geographic locations. I used Food as the reference group.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb69"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model_cdc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">log_illnesses</span> <span class="op">~</span> <span class="va">primary_mode</span> <span class="op">+</span></span>
 <span>                  <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">+</span> <span class="va">region</span>,</span>
 <span>                data <span class="op">=</span> <span class="va">outbreak_clean</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">model_cdc</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
 lm(formula = log_illnesses ~ primary_mode + factor(year) + region,
@@ -765,32 +784,12 @@ Residual standard error: 1.058 on 10003 degrees of freedom
 Multiple R-squared:  0.02012,   Adjusted R-squared:  0.01875
 F-statistic: 14.67 on 14 and 10003 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb71"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">model_cdc</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                        2.5 %       97.5 %
-(Intercept)        2.21164389  2.379339422
-primary_modeWater -0.35158001 -0.217129170
-factor(year)2010  -0.17641876  0.032907168
-factor(year)2011  -0.17728546  0.035478266
-factor(year)2012  -0.21358304 -0.002243822
-factor(year)2013  -0.23420048 -0.022540967
-factor(year)2014  -0.34253526 -0.135068859
-factor(year)2015  -0.32817123 -0.122044558
-factor(year)2016  -0.24337065 -0.035882066
-factor(year)2017  -0.36052690 -0.153020249
-factor(year)2018  -0.47238990 -0.272279130
-factor(year)2019  -0.45489091 -0.245607167
-regionNortheast   -0.05038509  0.082198246
-regionSouth       -0.03457759  0.075273804
-regionWest        -0.14314729 -0.035977265</code></pre>
-</div>
 </div>
 </section><section class="level3"><h3 id="geometric-mean-ratio">Geometric Mean Ratio<a class="anchor" aria-label="anchor" href="#geometric-mean-ratio"></a>
 </h3>
 <p>I exponentiated the Water coefficient and its confidence interval to obtain the adjusted geometric mean ratio.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb73"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb74"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">water_coef</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">model_cdc</span><span class="op">)</span><span class="op">[</span><span class="st">"primary_modeWater"</span><span class="op">]</span></span>
 <span></span>
 <span><span class="va">water_ci</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">model_cdc</span><span class="op">)</span><span class="op">[</span><span class="st">"primary_modeWater"</span>, <span class="op">]</span></span>
@@ -807,7 +806,7 @@ regionWest        -0.14314729 -0.035977265</code></pre>
 <span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">main_results</span>, digits <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>             row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <table class="table caption-top">
 <thead><tr class="header">
 <th style="text-align: right;">Ratio</th>
@@ -828,46 +827,47 @@ regionWest        -0.14314729 -0.035977265</code></pre>
 </h2>
 <p>I used diagnostic plots to check the assumptions of my log-transformed linear regression model.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb74"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb75"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">old_par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">model_cdc</span>, which <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
-<figure><p><img src="cdc-analysis_files/figure-html/unnamed-chunk-25-1.png" width="768"></p>
+<figure><p><img src="cdc-analysis_files/figure-html/unnamed-chunk-27-1.png" width="768"></p>
 </figure>
 </div>
 </div>
-<div class="sourceCode cell-code" id="cb75"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb76"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">old_par</span><span class="op">)</span></span></code></pre></div>
+</details>
 </div>
 <p>The residuals were mostly centered around zero, and the Scale-Location plot showed no strong overall trend. However, the Q-Q plot showed clear departures from normality, especially in the tails. The residuals remained right-skewed even after log transformation.</p>
 <section class="level3"><h3 id="influential-observations">Influential Observations<a class="anchor" aria-label="anchor" href="#influential-observations"></a>
 </h3>
 <p>I used Cook’s distance with a threshold of 4/n to identify potentially influential outbreaks.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb76"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb77"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cook</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/influence.measures.html" class="external-link">cooks.distance</a></span><span class="op">(</span><span class="va">model_cdc</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">cutoff</span> <span class="op">&lt;-</span> <span class="fl">4</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/nobs.html" class="external-link">nobs</a></span><span class="op">(</span><span class="va">model_cdc</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">cutoff</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.0003992813</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb78"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb79"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">cook</span> <span class="op">&gt;</span> <span class="va">cutoff</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 367</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb80"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb81"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">cook</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.003773428</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb82"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb83"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">top_rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">cook</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span>
 <span></span>
 <span><span class="va">influential_outbreaks</span> <span class="op">&lt;-</span> <span class="va">outbreak_clean</span><span class="op">[</span><span class="va">top_rows</span>,</span>
@@ -876,7 +876,7 @@ regionWest        -0.14314729 -0.035977265</code></pre>
 <span><span class="va">influential_outbreaks</span><span class="op">$</span><span class="va">Cooks_distance</span> <span class="op">&lt;-</span> <span class="va">cook</span><span class="op">[</span><span class="va">top_rows</span><span class="op">]</span></span>
 <span></span>
 <span><span class="va">influential_outbreaks</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 6
    year state     primary_mode illnesses region        Cooks_distance
   &lt;dbl&gt; &lt;chr&gt;     &lt;fct&gt;            &lt;dbl&gt; &lt;fct&gt;                  &lt;dbl&gt;
@@ -892,33 +892,33 @@ regionWest        -0.14314729 -0.035977265</code></pre>
 </h2>
 <p>I repeated the adjusted analysis after excluding outbreaks above the pooled 99th percentile of illness counts.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb84"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb85"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cutoff_99</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">outbreak_clean</span><span class="op">$</span><span class="va">illnesses</span>,</span>
 <span>                      probs <span class="op">=</span> <span class="fl">0.99</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">cutoff_99</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>   99%
 143.83 </code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb86"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb87"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outbreak_sensitivity</span> <span class="op">&lt;-</span> <span class="va">outbreak_clean</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">illnesses</span> <span class="op">&lt;=</span> <span class="va">cutoff_99</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outbreak_sensitivity</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 9917</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb88"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb89"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outbreak_clean</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outbreak_sensitivity</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 101</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb90"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb91"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">outbreak_sensitivity</span><span class="op">$</span><span class="va">primary_mode</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
  Food Water
  8846  1071 </code></pre>
@@ -926,13 +926,13 @@ regionWest        -0.14314729 -0.035977265</code></pre>
 </div>
 <p>I fitted the same regression model using the restricted dataset.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb92"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb93"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model_sensitivity</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">log_illnesses</span> <span class="op">~</span> <span class="va">primary_mode</span> <span class="op">+</span></span>
 <span>                          <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">+</span> <span class="va">region</span>,</span>
 <span>                        data <span class="op">=</span> <span class="va">outbreak_sensitivity</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">model_sensitivity</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
 lm(formula = log_illnesses ~ primary_mode + factor(year) + region,
@@ -966,31 +966,11 @@ Residual standard error: 1.004 on 9902 degrees of freedom
 Multiple R-squared:  0.02286,   Adjusted R-squared:  0.02148
 F-statistic: 16.55 on 14 and 9902 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb94"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">model_sensitivity</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                        2.5 %       97.5 %
-(Intercept)        2.17132288  2.331485174
-primary_modeWater -0.36718948 -0.238811019
-factor(year)2010  -0.14694147  0.052724060
-factor(year)2011  -0.15834110  0.044779864
-factor(year)2012  -0.19847637  0.003333236
-factor(year)2013  -0.20390393 -0.002048989
-factor(year)2014  -0.33126593 -0.133108088
-factor(year)2015  -0.31522249 -0.118358006
-factor(year)2016  -0.23229372 -0.034126848
-factor(year)2017  -0.33630742 -0.138291484
-factor(year)2018  -0.45839191 -0.267315999
-factor(year)2019  -0.41695995 -0.217372692
-regionNortheast   -0.03870354  0.087549284
-regionSouth       -0.05516575  0.049734884
-regionWest        -0.13542681 -0.033349329</code></pre>
-</div>
 </div>
 <section class="level3"><h3 id="comparison-of-results">Comparison of Results<a class="anchor" aria-label="anchor" href="#comparison-of-results"></a>
 </h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb96"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb95"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sensitivity_coef</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">model_sensitivity</span><span class="op">)</span><span class="op">[</span></span>
 <span>  <span class="st">"primary_modeWater"</span></span>
 <span><span class="op">]</span></span>
@@ -1011,7 +991,7 @@ regionWest        -0.13542681 -0.033349329</code></pre>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">comparison</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <table class="table caption-top">
 <thead><tr class="header">
 <th style="text-align: left;">Model</th>
@@ -1044,8 +1024,7 @@ regionWest        -0.13542681 -0.033349329</code></pre>
 </section></section><section class="level2"><h2 id="discussion">10. Discussion<a class="anchor" aria-label="anchor" href="#discussion"></a>
 </h2>
 <p>One interesting finding was that waterborne outbreaks had a higher arithmetic mean but a lower median illness count. A few large outbreaks may explain this difference, which is why I found it useful to compare outbreak sizes using both descriptive statistics and log-transformed regression.</p>
-<p>The adjusted analysis suggested that waterborne outbreaks had smaller geometric mean illness counts than foodborne outbreaks. This finding remained similar after excluding the largest outbreaks.</p>
-<p>However, my model explained only about 2% of the variation in log illness counts. Other factors, such as pathogens and outbreak settings, may help explain differences in outbreak size.</p>
+<p>The adjusted regression model explained only about 2% of the variation in log illness counts.</p>
 </section><section class="level2"><h2 id="limitations">11. Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
 </h2>
 <p>First, NORS only includes outbreaks that were detected and reported. Some outbreaks may not have been reported, and illness counts may be incomplete.</p>

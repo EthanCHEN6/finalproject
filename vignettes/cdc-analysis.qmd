@@ -5,20 +5,34 @@ format:
   html:
     toc: true
     embed-resources: true
+    code-fold: true
 vignette: >
   %\VignetteIndexEntry{Comparison of Foodborne and Waterborne Outbreak Sizes}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
+## Abstract
+
+I wanted to compare the number of illnesses per outbreak
+between foodborne and waterborne outbreaks. I used CDC
+data on 10,018 reported single-state outbreaks in the
+United States from 2009 to 2019.
+
+After adjusting for year and region, I found that the
+geometric mean number of illnesses per outbreak was about
+25% lower for waterborne outbreaks than for foodborne
+outbreaks. I also noticed that waterborne outbreaks were
+more common during the summer, especially in July.
+
 ## 1. Introduction
 
-For the second part of my final project, I wanted to compare
-the number of reported illnesses per outbreak between
-foodborne and waterborne outbreaks.
+Foodborne outbreaks were reported much more frequently
+than waterborne outbreaks in the CDC data. I was curious
+whether foodborne outbreaks also tended to be larger.
 
-I focused on single-state outbreaks in the United States
-from 2009 to 2019 and considered year and region in my analysis.
+To answer this question, I used the number of reported
+illnesses per outbreak as a measure of outbreak size.
 
 ## 2. Data Source
 
@@ -130,12 +144,6 @@ After filtering by year and transmission mode, I obtained 10,523 outbreaks, incl
 I checked the recorded locations before restricting
 my analysis to the 50 states and Washington, DC.
 
-```{r}
-location_counts <- outbreak_subset |>
-  count(state, sort = TRUE)
-
-print(location_counts, n = Inf)
-```
 
 ```{r}
 other_locations <- outbreak_subset |>
@@ -197,8 +205,6 @@ outbreak_single$primary_mode <- factor(
 
 table(outbreak_single$region, useNA = "ifany")
 
-table(outbreak_single$region,
-      outbreak_single$primary_mode)
 ```
 
 I excluded 405 multistate outbreaks and 100 outbreaks in Puerto Rico. No records had missing locations, leaving 10,018 eligible outbreaks.
@@ -406,6 +412,58 @@ I observed a clear seasonal pattern in waterborne outbreaks, with more reports d
 
 
 
+### Additional Analysis: Harmonic Regression
+
+Following Professor Carey's suggestion, I explored harmonic
+regression to better understand the seasonal pattern of
+waterborne outbreaks.
+
+```{r}
+wat <- monthly_data |>
+  filter(primary_mode == "Water") |>
+  arrange(month_date)
+
+wat$numo <- as.integer(format(wat$month_date, "%m"))
+
+wat$numd <- as.numeric(wat$month_date)
+
+wat$numy <- wat$numd / 365.25 + 1970
+
+nrow(wat)
+
+head(wat)
+```
+
+```{r}
+H3 <- with(wat, do.call(
+  cbind, lapply(1:3, function(k) {
+    cbind(sin(2 * pi * k * numo / 12),
+          cos(2 * pi * k * numo / 12))
+  })
+))
+
+m3 <- lm(log(n + 1) ~ numy + H3, data = wat)
+
+summary(m3)
+```
+
+```{r}
+plot(wat$month_date, log(wat$n + 1),
+     xlab = "Year",
+     ylab = "log(Number of outbreaks + 1)",
+     main = "Harmonic Regression for Waterborne Outbreaks",
+     pch = 16,
+     col = "gray50")
+
+lines(wat$month_date, fitted(m3),
+      col = "blue", lwd = 2)
+```
+
+The fitted curve shows a clear seasonal pattern, with more
+waterborne outbreaks in the summer, especially in July.
+This is consistent with what I observed earlier. The model
+explained about 64% of the variation in log(n + 1).
+
 ## 7. Statistical Analysis
 
 ### Log Transformation
@@ -433,8 +491,6 @@ model_cdc <- lm(log_illnesses ~ primary_mode +
                 data = outbreak_clean)
 
 summary(model_cdc)
-
-confint(model_cdc)
 ```
 
 ### Geometric Mean Ratio
@@ -548,7 +604,6 @@ model_sensitivity <- lm(log_illnesses ~ primary_mode +
 
 summary(model_sensitivity)
 
-confint(model_sensitivity)
 ```
 
 ### Comparison of Results
@@ -585,9 +640,8 @@ The estimates were similar, suggesting that my main finding was not strongly aff
 
 One interesting finding was that waterborne outbreaks had a higher arithmetic mean but a lower median illness count. A few large outbreaks may explain this difference, which is why I found it useful to compare outbreak sizes using both descriptive statistics and log-transformed regression.
 
-The adjusted analysis suggested that waterborne outbreaks had smaller geometric mean illness counts than foodborne outbreaks. This finding remained similar after excluding the largest outbreaks.
-
-However, my model explained only about 2% of the variation in log illness counts. Other factors, such as pathogens and outbreak settings, may help explain differences in outbreak size.
+The adjusted regression model explained only about 2% of
+the variation in log illness counts.
 
 
 ## 11. Limitations

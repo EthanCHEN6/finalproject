@@ -1,11 +1,24 @@
 # Association Between BMI and Systolic Blood Pressure
 
+## Abstract
+
+I wanted to see whether adults with higher BMI also had higher systolic
+blood pressure. I used 2,031 complete records from the 2011–2012 NHANES
+teaching dataset for adults aged 40–79.
+
+After adjusting for age, sex, and race/ethnicity, a five-unit increase
+in BMI was associated with a 0.96 mmHg higher mean systolic blood
+pressure (95% CI: 0.40–1.53). Overall, I found a small positive
+association between BMI and systolic blood pressure.
+
 ## 1. Introduction
 
-For this project, I wanted to investigate whether higher BMI was
-associated with higher systolic blood pressure among adults aged 40–79.
-I also adjusted for age, sex, and race/ethnicity because these variables
-may be related to both BMI and blood pressure.
+I was interested in how much the relationship between BMI and systolic
+blood pressure would change after accounting for age, sex, and
+race/ethnicity.
+
+I also wanted to see whether this relationship was similar for men and
+women.
 
 ## 2. Data Source
 
@@ -20,6 +33,8 @@ the resampled teaching dataset.
 
 Data documentation: https://cran.r-project.org/package=NHANES
 
+Code
+
 ``` r
 
 library(NHANES)
@@ -32,20 +47,24 @@ nhanes <- NHANES::NHANES
 packageVersion("NHANES")
 ```
 
-    [1] '2.1.0'
+    [1] '2.1.4'
+
+Code
 
 ``` r
 
 dim(nhanes)
 ```
 
-    [1] 10000    76
+    [1] 10000    77
 
 ## 3. Data Preparation
 
 I renamed Gender to Sex to stay consistent with my proposal. I then
 filtered the data by survey year and age and selected the variables
 needed for my analysis.
+
+Code
 
 ``` r
 
@@ -66,20 +85,20 @@ nrow(nhanes_subset)
 
     [1] 2107
 
+Code
+
 ``` r
 
 head(nhanes_subset)
 ```
 
-    # A tibble: 6 × 6
-         ID   Age Sex    Race1     BMI BPSysAve
-      <int> <int> <fct>  <fct>   <dbl>    <int>
-    1 62172    43 female Black    33.3      103
-    2 62199    57 male   White    28        110
-    3 62199    57 male   White    28        110
-    4 62199    57 male   White    28        110
-    5 62199    57 male   White    28        110
-    6 62209    62 female Mexican  26        108
+         ID Age    Sex   Race1  BMI BPSysAve
+    1 62172  43 female   Black 33.3      103
+    2 62199  57   male   White 28.0      110
+    3 62199  57   male   White 28.0      110
+    4 62199  57   male   White 28.0      110
+    5 62199  57   male   White 28.0      110
+    6 62209  62 female Mexican 26.0      108
 
 After applying these conditions, I obtained 2,107 records for further
 analysis.
@@ -89,6 +108,8 @@ analysis.
 I checked the missing values in each analysis variable and used
 complete-case analysis so that both regression models would use the same
 records.
+
+Code
 
 ``` r
 
@@ -116,6 +137,8 @@ missing_table
     BMI           BMI      19    0.90
     BPSysAve BPSysAve      60    2.85
 
+Code
+
 ``` r
 
 complete_rows <- complete.cases(
@@ -131,6 +154,8 @@ nrow(nhanes_subset)
 
     [1] 2107
 
+Code
+
 ``` r
 
 nrow(nhanes_clean)
@@ -138,12 +163,16 @@ nrow(nhanes_clean)
 
     [1] 2031
 
+Code
+
 ``` r
 
 nrow(nhanes_excluded)
 ```
 
     [1] 76
+
+Code
 
 ``` r
 
@@ -162,6 +191,8 @@ least one missing value and were excluded. This left 2,031 complete
 records for my analysis.
 
 ### Comparison of Included and Excluded Records
+
+Code
 
 ``` r
 
@@ -187,6 +218,8 @@ comparison
     1 Excluded    76     55       28.8    123.
     2 Included  2031     56.0     29.3    125.
 
+Code
+
 ``` r
 
 sex_comparison <- table(nhanes_subset$included,
@@ -199,6 +232,8 @@ round(prop.table(sex_comparison, margin = 1) * 100, 2)
                female  male
       Excluded  60.53 39.47
       Included  49.63 50.37
+
+Code
 
 ``` r
 
@@ -225,6 +260,8 @@ I used the
 function in my R package to summarize the continuous variables. For
 categorical variables, I calculated counts and percentages.
 
+Code
+
 ``` r
 
 age_summary <- numeric_summary(nhanes_clean$Age)
@@ -245,6 +282,8 @@ round(summary_table, 2)
     BMI      2031       0  29.31  6.35   28.3  7.75 16.6  62.8
     BPSysAve 2031       0 124.63 17.15  123.0 20.00 81.0 221.0
 
+Code
+
 ``` r
 
 table(nhanes_clean$Sex)
@@ -253,6 +292,8 @@ table(nhanes_clean$Sex)
 
     female   male
       1008   1023 
+
+Code
 
 ``` r
 
@@ -263,6 +304,8 @@ round(prop.table(table(nhanes_clean$Sex)) * 100, 2)
     female   male
      49.63  50.37 
 
+Code
+
 ``` r
 
 table(nhanes_clean$Race1)
@@ -271,6 +314,8 @@ table(nhanes_clean$Race1)
 
        White    Black Hispanic  Mexican    Other
         1442      217      116      113      143 
+
+Code
 
 ``` r
 
@@ -292,6 +337,8 @@ the records were classified as White in the Race1 variable.
 I used histograms to examine the distributions of BMI and systolic blood
 pressure.
 
+Code
+
 ``` r
 
 ggplot(nhanes_clean, aes(x = BMI)) +
@@ -305,6 +352,8 @@ ggplot(nhanes_clean, aes(x = BMI)) +
 ```
 
 ![](nhanes-analysis_files/figure-html/unnamed-chunk-10-1.png)
+
+Code
 
 ``` r
 
@@ -326,6 +375,8 @@ Both distributions are right-skewed. Most BMI values are between 20 and
 
 I added a linear regression line and a LOESS curve to explore the
 relationship between BMI and systolic blood pressure.
+
+Code
 
 ``` r
 
@@ -361,6 +412,8 @@ I started with a simple linear regression model. I divided BMI by 5 to
 estimate the difference in mean systolic blood pressure associated with
 a five-unit increase in BMI.
 
+Code
+
 ``` r
 
 nhanes_clean$BMI5 <- nhanes_clean$BMI / 5
@@ -390,19 +443,12 @@ summary(model1)
     Multiple R-squared:  0.006578,  Adjusted R-squared:  0.006089
     F-statistic: 13.44 on 1 and 2029 DF,  p-value: 0.0002533
 
-``` r
-
-confint(model1)
-```
-
-                      2.5 %     97.5 %
-    (Intercept) 114.6933933 121.726442
-    BMI5          0.5095726   1.682299
-
 ### Adjusted Linear Regression
 
 I then adjusted for age, sex, and race/ethnicity using the same
 complete-case sample.
+
+Code
 
 ``` r
 
@@ -437,22 +483,9 @@ summary(model2)
     Multiple R-squared:  0.09926,   Adjusted R-squared:  0.09614
     F-statistic: 31.85 on 7 and 2023 DF,  p-value: < 2.2e-16
 
-``` r
-
-confint(model2)
-```
-
-                        2.5 %     97.5 %
-    (Intercept)   85.19977942 95.7151991
-    BMI5           0.39503053  1.5279443
-    Age            0.40708734  0.5456204
-    Sexmale        0.68944895  3.5374035
-    Race1Black     3.35487006  8.0430994
-    Race1Hispanic -0.04954078  6.1389941
-    Race1Mexican  -3.53705362  2.7457117
-    Race1Other    -2.02277387  3.6007451
-
 ### Comparison of the Two Models
+
+Code
 
 ``` r
 
@@ -492,6 +525,8 @@ intervals.
 I used diagnostic plots to check the assumptions of my adjusted linear
 regression model.
 
+Code
+
 ``` r
 
 old_par <- par(mfrow = c(2, 2))
@@ -500,6 +535,8 @@ plot(model2, which = c(1, 2, 3, 5))
 ```
 
 ![](nhanes-analysis_files/figure-html/unnamed-chunk-16-1.png)
+
+Code
 
 ``` r
 
@@ -516,6 +553,8 @@ normality and constant variance assumptions are not fully satisfied.
 I used Cook’s distance with a threshold of 4/n to identify potentially
 influential records.
 
+Code
+
 ``` r
 
 cook <- cooks.distance(model2)
@@ -527,12 +566,16 @@ sum(cook > cutoff)
 
     [1] 117
 
+Code
+
 ``` r
 
 max(cook)
 ```
 
     [1] 0.03078103
+
+Code
 
 ``` r
 
@@ -545,14 +588,12 @@ influential_records$Cooks_distance <- cook[top_rows]
 influential_records
 ```
 
-    # A tibble: 5 × 8
-         ID   Age Sex    Race1   BMI BPSysAve  BMI5 Cooks_distance
-      <int> <int> <fct>  <fct> <dbl>    <int> <dbl>          <dbl>
-    1 67957    50 male   Black  19.2      221  3.84         0.0308
-    2 67957    50 male   Black  19.2      221  3.84         0.0308
-    3 66873    54 female White  59.2      197 11.8          0.0298
-    4 66873    54 female White  59.2      197 11.8          0.0298
-    5 65475    44 female Black  47        209  9.4          0.0293
+            ID Age    Sex Race1  BMI BPSysAve  BMI5 Cooks_distance
+    1228 67957  50   male Black 19.2      221  3.84     0.03078103
+    1229 67957  50   male Black 19.2      221  3.84     0.03078103
+    996  66873  54 female White 59.2      197 11.84     0.02981015
+    997  66873  54 female White 59.2      197 11.84     0.02981015
+    704  65475  44 female Black 47.0      209  9.40     0.02929418
 
 There were 117 records above the screening threshold, with a maximum
 Cook’s distance of 0.031. Some had unusually high BMI or blood pressure
@@ -563,6 +604,8 @@ incorrect.
 
 I also wanted to see whether the association differed by sex, so I added
 a BMI-by-sex interaction term to the adjusted model.
+
+Code
 
 ``` r
 
@@ -598,6 +641,8 @@ summary(model3)
     Multiple R-squared:  0.1001,    Adjusted R-squared:  0.09656
     F-statistic: 28.12 on 8 and 2022 DF,  p-value: < 2.2e-16
 
+Code
+
 ``` r
 
 confint(model3)
@@ -616,6 +661,8 @@ confint(model3)
 
 I compared the two models using an F-test.
 
+Code
+
 ``` r
 
 anova(model2, model3)
@@ -633,6 +680,8 @@ anova(model2, model3)
 
 Since female is the reference group, I obtained the male slope by adding
 the interaction coefficient to the female slope.
+
+Code
 
 ``` r
 
@@ -658,6 +707,8 @@ slope_table
 I also created a scatterplot with separate unadjusted regression lines
 for males and females to visually compare their relationships between
 BMI and blood pressure.
+
+Code
 
 ``` r
 

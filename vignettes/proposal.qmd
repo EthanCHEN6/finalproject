@@ -3,6 +3,7 @@ title: "Final project proposal"
 description: "BMI and blood pressure in NHANES, and foodborne and waterborne outbreak sizes."
 author: "Yitian(Ethan) Chen"
 date: 2026-11-18
+bibliography: refs.bib
 format:
   html:
     toc: true
@@ -16,10 +17,19 @@ vignette: >
 
 ## 1. Background
 
-I plan to study BMI and blood pressure in NHANES and compare foodborne and
-waterborne outbreak sizes in CDC data. The datasets have different units of
-analysis: participant records and reported outbreaks. I will analyze the
-datasets separately.
+An earlier study using NHANES data found a positive
+association between BMI and systolic blood pressure
+[@Wu2017]. I plan to examine this association among
+adults aged 40–79 using NHANES data.
+
+Another study found that outbreak sizes varied by
+pathogen [@Wikswo2022]. I plan to use CDC data to
+compare the sizes of foodborne and waterborne outbreaks.
+
+The two datasets have different units of analysis.
+NHANES contains participant records, while the CDC
+dataset contains reported outbreaks. I will analyze
+the two datasets separately.
 
 ## 2. Research questions
 
@@ -163,3 +173,6 @@ will be published on this R package's pkgdown website through GitHub Pages.
 
 For this project,  I chose to study BMI and blood pressure in NHANES and compare
 foodborne and waterborne outbreak sizes. I approved the proposed analyses and used ChatGPT to review my final project proposal. It helped me to point out anything in the research questions or analysis plans that needs correcting. Also help me tidy up the R code and improve the grammar after I revise the content.
+
+## References
+

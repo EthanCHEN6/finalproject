@@ -1,13 +1,24 @@
 # Comparison of Foodborne and Waterborne Outbreak Sizes
 
+## Abstract
+
+I wanted to compare the number of illnesses per outbreak between
+foodborne and waterborne outbreaks. I used CDC data on 10,018 reported
+single-state outbreaks in the United States from 2009 to 2019.
+
+After adjusting for year and region, I found that the geometric mean
+number of illnesses per outbreak was about 25% lower for waterborne
+outbreaks than for foodborne outbreaks. I also noticed that waterborne
+outbreaks were more common during the summer, especially in July.
+
 ## 1. Introduction
 
-For the second part of my final project, I wanted to compare the number
-of reported illnesses per outbreak between foodborne and waterborne
-outbreaks.
+Foodborne outbreaks were reported much more frequently than waterborne
+outbreaks in the CDC data. I was curious whether foodborne outbreaks
+also tended to be larger.
 
-I focused on single-state outbreaks in the United States from 2009 to
-2019 and considered year and region in my analysis.
+To answer this question, I used the number of reported illnesses per
+outbreak as a measure of outbreak size.
 
 ## 2. Data Source
 
@@ -25,6 +36,8 @@ transmission modes. Each record represents a reported outbreak.
 
 [CDC NORS data and
 documentation](https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data)
+
+Code
 
 ``` r
 
@@ -46,6 +59,8 @@ length(waterborne)
 The original data are stored as a list. I converted the list into a data
 frame to make it easier to filter and summarize the records.
 
+Code
+
 ``` r
 
 outbreaks <- bind_rows(waterborne)
@@ -54,6 +69,8 @@ dim(outbreaks)
 ```
 
     [1] 66713    23
+
+Code
 
 ``` r
 
@@ -73,6 +90,8 @@ names(outbreaks)
     [21] "ifsac_category"               "food_contaminated_ingredient"
     [23] "animal_type"                 
 
+Code
+
 ``` r
 
 outbreaks <- outbreaks |>
@@ -91,6 +110,8 @@ head(outbreaks)
     5 1971  6     Oregon     Water        200
     6 1971  6     Vermont    Water        3        
 
+Code
+
 ``` r
 
 str(outbreaks)
@@ -107,6 +128,8 @@ str(outbreaks)
 
 Year, month, and illnesses were stored as character variables. I
 converted them to numeric values.
+
+Code
 
 ``` r
 
@@ -125,6 +148,8 @@ summary(outbreaks$year)
        Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
        1971    2009    2014    2013    2018    2023 
 
+Code
+
 ``` r
 
 summary(outbreaks$month)
@@ -133,6 +158,8 @@ summary(outbreaks$month)
        Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
       1.000   2.000   5.000   5.692   9.000  12.000 
 
+Code
+
 ``` r
 
 summary(outbreaks$illnesses)
@@ -140,6 +167,8 @@ summary(outbreaks$illnesses)
 
          Min.   1st Qu.    Median      Mean   3rd Qu.      Max.
          2.00      5.00     14.00     33.25     30.00 403000.00 
+
+Code
 
 ``` r
 
@@ -165,6 +194,8 @@ table(outbreaks$primary_mode, useNA = "ifany")
 I selected outbreaks from 2009 to 2019 and retained only Food and Water
 as the primary transmission modes.
 
+Code
+
 ``` r
 
 outbreak_period <- outbreaks |>
@@ -174,6 +205,8 @@ nrow(outbreak_period)
 ```
 
     [1] 41247
+
+Code
 
 ``` r
 
@@ -194,6 +227,8 @@ table(outbreak_period$primary_mode, useNA = "ifany")
                                                 Water
                                                  1089 
 
+Code
+
 ``` r
 
 outbreak_subset <- outbreak_period |>
@@ -203,6 +238,8 @@ nrow(outbreak_subset)
 ```
 
     [1] 10523
+
+Code
 
 ``` r
 
@@ -221,70 +258,7 @@ outbreaks, including 9,434 foodborne and 1,089 waterborne outbreaks.
 I checked the recorded locations before restricting my analysis to the
 50 states and Washington, DC.
 
-``` r
-
-location_counts <- outbreak_subset |>
-  count(state, sort = TRUE)
-
-print(location_counts, n = Inf)
-```
-
-    # A tibble: 53 × 2
-       state                    n
-       <chr>                <int>
-     1 California            1038
-     2 Ohio                   797
-     3 Florida                755
-     4 Illinois               602
-     5 Minnesota              576
-     6 New York               550
-     7 Washington             410
-     8 Multistate             405
-     9 Michigan               372
-    10 Texas                  353
-    11 Colorado               347
-    12 Wisconsin              312
-    13 Maryland               254
-    14 Kansas                 246
-    15 Arizona                240
-    16 Oregon                 225
-    17 Pennsylvania           225
-    18 Virginia               213
-    19 Georgia                210
-    20 Tennessee              206
-    21 Connecticut            189
-    22 Massachusetts          171
-    23 Utah                   157
-    24 South Carolina         143
-    25 Iowa                   106
-    26 New Jersey             101
-    27 Puerto Rico            100
-    28 North Carolina          99
-    29 Hawaii                  98
-    30 Indiana                 83
-    31 Missouri                83
-    32 Rhode Island            79
-    33 Idaho                   63
-    34 Kentucky                61
-    35 Louisiana               59
-    36 New Mexico              58
-    37 Alabama                 57
-    38 Alaska                  55
-    39 North Dakota            49
-    40 Nevada                  46
-    41 Oklahoma                38
-    42 New Hampshire           37
-    43 Nebraska                35
-    44 Arkansas                33
-    45 West Virginia           31
-    46 Wyoming                 28
-    47 Montana                 27
-    48 Maine                   25
-    49 Vermont                 23
-    50 Mississippi             16
-    51 South Dakota            14
-    52 District of Columbia    13
-    53 Delaware                10
+Code
 
 ``` r
 
@@ -307,6 +281,8 @@ other_locations
 I excluded multistate outbreaks and outbreaks outside the 50 states and
 Washington, DC.
 
+Code
+
 ``` r
 
 outbreak_subset <- outbreak_subset |>
@@ -325,6 +301,8 @@ table(outbreak_subset$location_group)
       Included Multistate  Territory
          10018        405        100 
 
+Code
+
 ``` r
 
 table(outbreak_subset$location_group,
@@ -337,6 +315,8 @@ table(outbreak_subset$location_group,
       Multistate  404     1
       Territory    97     3
 
+Code
+
 ``` r
 
 outbreak_single <- outbreak_subset |>
@@ -346,6 +326,8 @@ nrow(outbreak_single)
 ```
 
     [1] 10018
+
+Code
 
 ``` r
 
@@ -358,6 +340,8 @@ table(outbreak_single$primary_mode)
 
 I used the four regions in R’s state.region dataset and assigned the
 District of Columbia to the South.
+
+Code
 
 ``` r
 
@@ -382,19 +366,6 @@ table(outbreak_single$region, useNA = "ifany")
     North Central     Northeast         South          West
              3275          1400          2551          2792 
 
-``` r
-
-table(outbreak_single$region,
-      outbreak_single$primary_mode)
-```
-
-
-                    Food Water
-      North Central 2885   390
-      Northeast     1227   173
-      South         2202   349
-      West          2619   173
-
 I excluded 405 multistate outbreaks and 100 outbreaks in Puerto Rico. No
 records had missing locations, leaving 10,018 eligible outbreaks.
 
@@ -402,6 +373,8 @@ records had missing locations, leaving 10,018 eligible outbreaks.
 
 I checked for missing values and nonpositive illness counts before
 creating the analysis dataset.
+
+Code
 
 ``` r
 
@@ -419,6 +392,8 @@ missing_counts
       <int> <int> <int>        <int>     <int>  <int>
     1     0     0     0            0         0      0
 
+Code
+
 ``` r
 
 sum(outbreak_single$illnesses <= 0, na.rm = TRUE)
@@ -426,12 +401,16 @@ sum(outbreak_single$illnesses <= 0, na.rm = TRUE)
 
     [1] 0
 
+Code
+
 ``` r
 
 sum(!outbreak_single$month %in% 1:12)
 ```
 
     [1] 0
+
+Code
 
 ``` r
 
@@ -445,6 +424,8 @@ summary(outbreak_single$illnesses)
 
 I retained records with positive illness counts and complete values for
 the variables used in my regression model.
+
+Code
 
 ``` r
 
@@ -461,12 +442,16 @@ nrow(outbreak_clean)
 
     [1] 10018
 
+Code
+
 ``` r
 
 nrow(outbreak_single) - nrow(outbreak_clean)
 ```
 
     [1] 0
+
+Code
 
 ``` r
 
@@ -486,6 +471,8 @@ records. Therefore, all 10,018 outbreaks were retained for my analysis.
 
 I used the numeric_summary() function from my R package to compare
 outbreak sizes between the two groups.
+
+Code
 
 ``` r
 
@@ -525,6 +512,8 @@ that a few large outbreaks may have increased its mean.
 I summarized the number of reported outbreaks by year, region, and
 month.
 
+Code
+
 ``` r
 
 year_counts <- table(outbreak_single$year,
@@ -549,6 +538,8 @@ year_counts
 
 ### Outbreak Counts by Region
 
+Code
+
 ``` r
 
 region_counts <- table(outbreak_single$region,
@@ -565,6 +556,8 @@ region_counts
       West          2619   173
 
 ### Outbreak Counts by Month
+
+Code
 
 ``` r
 
@@ -597,6 +590,8 @@ month_counts
 I used a boxplot with a log scale to compare outbreak sizes because the
 illness counts cover a wide range.
 
+Code
+
 ``` r
 
 ggplot(outbreak_clean,
@@ -611,7 +606,7 @@ ggplot(outbreak_clean,
   theme(legend.position = "none")
 ```
 
-![](cdc-analysis_files/figure-html/unnamed-chunk-19-1.png)
+![](cdc-analysis_files/figure-html/unnamed-chunk-18-1.png)
 
 The boxplot shows that foodborne outbreaks generally had higher illness
 counts around the center of the distribution. Both groups had large
@@ -621,6 +616,8 @@ outliers, with the largest outbreak appearing in the waterborne group.
 
 I plotted the annual number of reported outbreaks to examine changes
 over time.
+
+Code
 
 ``` r
 
@@ -639,7 +636,7 @@ ggplot(yearly_data,
   theme_minimal()
 ```
 
-![](cdc-analysis_files/figure-html/unnamed-chunk-20-1.png)
+![](cdc-analysis_files/figure-html/unnamed-chunk-19-1.png)
 
 Foodborne outbreaks were reported more frequently throughout the study
 period. Both groups reached their highest annual counts in 2018 and
@@ -649,6 +646,8 @@ declined in 2019.
 
 Since the data contain year and month but not an exact date, I used the
 first day of each month as a time index.
+
+Code
 
 ``` r
 
@@ -682,12 +681,116 @@ ggplot(monthly_data,
   theme(legend.position = "none")
 ```
 
-![](cdc-analysis_files/figure-html/unnamed-chunk-21-1.png)
+![](cdc-analysis_files/figure-html/unnamed-chunk-20-1.png)
 
 I observed a clear seasonal pattern in waterborne outbreaks, with more
 reports during the summer months, especially July. Foodborne outbreaks
 fluctuated throughout the year but showed a less consistent seasonal
 pattern.
+
+### Additional Analysis: Harmonic Regression
+
+Following Professor Carey’s suggestion, I explored harmonic regression
+to better understand the seasonal pattern of waterborne outbreaks.
+
+Code
+
+``` r
+
+wat <- monthly_data |>
+  filter(primary_mode == "Water") |>
+  arrange(month_date)
+
+wat$numo <- as.integer(format(wat$month_date, "%m"))
+
+wat$numd <- as.numeric(wat$month_date)
+
+wat$numy <- wat$numd / 365.25 + 1970
+
+nrow(wat)
+```
+
+    [1] 132
+
+Code
+
+``` r
+
+head(wat)
+```
+
+    # A tibble: 6 × 6
+      primary_mode month_date     n  numo  numd  numy
+      <fct>        <date>     <int> <int> <dbl> <dbl>
+    1 Water        2009-01-01     0     1 14245 2009.
+    2 Water        2009-02-01     3     2 14276 2009.
+    3 Water        2009-03-01     6     3 14304 2009.
+    4 Water        2009-04-01     6     4 14335 2009.
+    5 Water        2009-05-01     4     5 14365 2009.
+    6 Water        2009-06-01     6     6 14396 2009.
+
+Code
+
+``` r
+
+H3 <- with(wat, do.call(
+  cbind, lapply(1:3, function(k) {
+    cbind(sin(2 * pi * k * numo / 12),
+          cos(2 * pi * k * numo / 12))
+  })
+))
+
+m3 <- lm(log(n + 1) ~ numy + H3, data = wat)
+
+summary(m3)
+```
+
+
+    Call:
+    lm(formula = log(n + 1) ~ numy + H3, data = wat)
+
+    Residuals:
+         Min       1Q   Median       3Q      Max
+    -1.57561 -0.25424  0.03452  0.32990  0.82400
+
+    Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)
+    (Intercept) -187.49033   25.25969  -7.423 1.60e-11 ***
+    numy           0.09405    0.01254   7.501 1.06e-11 ***
+    H31           -0.17207    0.05624  -3.060  0.00272 **
+    H32           -0.61564    0.05611 -10.971  < 2e-16 ***
+    H33            0.26765    0.05613   4.768 5.12e-06 ***
+    H34            0.03261    0.05611   0.581  0.56221
+    H35           -0.18172    0.05611  -3.239  0.00154 **
+    H36            0.02276    0.05611   0.406  0.68572
+    ---
+    Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+    Residual standard error: 0.4558 on 124 degrees of freedom
+    Multiple R-squared:  0.6387,    Adjusted R-squared:  0.6183
+    F-statistic: 31.31 on 7 and 124 DF,  p-value: < 2.2e-16
+
+Code
+
+``` r
+
+plot(wat$month_date, log(wat$n + 1),
+     xlab = "Year",
+     ylab = "log(Number of outbreaks + 1)",
+     main = "Harmonic Regression for Waterborne Outbreaks",
+     pch = 16,
+     col = "gray50")
+
+lines(wat$month_date, fitted(m3),
+      col = "blue", lwd = 2)
+```
+
+![](cdc-analysis_files/figure-html/unnamed-chunk-23-1.png)
+
+The fitted curve shows a clear seasonal pattern, with more waterborne
+outbreaks in the summer, especially in July. This is consistent with
+what I observed earlier. The model explained about 64% of the variation
+in log(n + 1).
 
 ## 7. Statistical Analysis
 
@@ -695,6 +798,8 @@ pattern.
 
 Since outbreak sizes were right-skewed, I used the natural log of
 illness counts as the outcome in my regression model.
+
+Code
 
 ``` r
 
@@ -713,6 +818,8 @@ summary(outbreak_clean$log_illnesses)
 I adjusted for year and region because reporting practices and outbreak
 characteristics may differ across time and geographic locations. I used
 Food as the reference group.
+
+Code
 
 ``` r
 
@@ -756,32 +863,12 @@ summary(model_cdc)
     Multiple R-squared:  0.02012,   Adjusted R-squared:  0.01875
     F-statistic: 14.67 on 14 and 10003 DF,  p-value: < 2.2e-16
 
-``` r
-
-confint(model_cdc)
-```
-
-                            2.5 %       97.5 %
-    (Intercept)        2.21164389  2.379339422
-    primary_modeWater -0.35158001 -0.217129170
-    factor(year)2010  -0.17641876  0.032907168
-    factor(year)2011  -0.17728546  0.035478266
-    factor(year)2012  -0.21358304 -0.002243822
-    factor(year)2013  -0.23420048 -0.022540967
-    factor(year)2014  -0.34253526 -0.135068859
-    factor(year)2015  -0.32817123 -0.122044558
-    factor(year)2016  -0.24337065 -0.035882066
-    factor(year)2017  -0.36052690 -0.153020249
-    factor(year)2018  -0.47238990 -0.272279130
-    factor(year)2019  -0.45489091 -0.245607167
-    regionNortheast   -0.05038509  0.082198246
-    regionSouth       -0.03457759  0.075273804
-    regionWest        -0.14314729 -0.035977265
-
 ### Geometric Mean Ratio
 
 I exponentiated the Water coefficient and its confidence interval to
 obtain the adjusted geometric mean ratio.
+
+Code
 
 ``` r
 
@@ -820,6 +907,8 @@ assumptions.
 I used diagnostic plots to check the assumptions of my log-transformed
 linear regression model.
 
+Code
+
 ``` r
 
 old_par <- par(mfrow = c(2, 2))
@@ -827,7 +916,9 @@ old_par <- par(mfrow = c(2, 2))
 plot(model_cdc, which = c(1, 2, 3, 5))
 ```
 
-![](cdc-analysis_files/figure-html/unnamed-chunk-25-1.png)
+![](cdc-analysis_files/figure-html/unnamed-chunk-27-1.png)
+
+Code
 
 ``` r
 
@@ -844,6 +935,8 @@ remained right-skewed even after log transformation.
 I used Cook’s distance with a threshold of 4/n to identify potentially
 influential outbreaks.
 
+Code
+
 ``` r
 
 cook <- cooks.distance(model_cdc)
@@ -855,6 +948,8 @@ cutoff
 
     [1] 0.0003992813
 
+Code
+
 ``` r
 
 sum(cook > cutoff)
@@ -862,12 +957,16 @@ sum(cook > cutoff)
 
     [1] 367
 
+Code
+
 ``` r
 
 max(cook)
 ```
 
     [1] 0.003773428
+
+Code
 
 ``` r
 
@@ -900,6 +999,8 @@ illness counts are not necessarily errors.
 I repeated the adjusted analysis after excluding outbreaks above the
 pooled 99th percentile of illness counts.
 
+Code
+
 ``` r
 
 cutoff_99 <- quantile(outbreak_clean$illnesses,
@@ -911,6 +1012,8 @@ cutoff_99
        99%
     143.83 
 
+Code
+
 ``` r
 
 outbreak_sensitivity <- outbreak_clean |>
@@ -921,12 +1024,16 @@ nrow(outbreak_sensitivity)
 
     [1] 9917
 
+Code
+
 ``` r
 
 nrow(outbreak_clean) - nrow(outbreak_sensitivity)
 ```
 
     [1] 101
+
+Code
 
 ``` r
 
@@ -938,6 +1045,8 @@ table(outbreak_sensitivity$primary_mode)
      8846  1071 
 
 I fitted the same regression model using the restricted dataset.
+
+Code
 
 ``` r
 
@@ -981,29 +1090,9 @@ summary(model_sensitivity)
     Multiple R-squared:  0.02286,   Adjusted R-squared:  0.02148
     F-statistic: 16.55 on 14 and 9902 DF,  p-value: < 2.2e-16
 
-``` r
-
-confint(model_sensitivity)
-```
-
-                            2.5 %       97.5 %
-    (Intercept)        2.17132288  2.331485174
-    primary_modeWater -0.36718948 -0.238811019
-    factor(year)2010  -0.14694147  0.052724060
-    factor(year)2011  -0.15834110  0.044779864
-    factor(year)2012  -0.19847637  0.003333236
-    factor(year)2013  -0.20390393 -0.002048989
-    factor(year)2014  -0.33126593 -0.133108088
-    factor(year)2015  -0.31522249 -0.118358006
-    factor(year)2016  -0.23229372 -0.034126848
-    factor(year)2017  -0.33630742 -0.138291484
-    factor(year)2018  -0.45839191 -0.267315999
-    factor(year)2019  -0.41695995 -0.217372692
-    regionNortheast   -0.03870354  0.087549284
-    regionSouth       -0.05516575  0.049734884
-    regionWest        -0.13542681 -0.033349329
-
 ### Comparison of Results
+
+Code
 
 ``` r
 
@@ -1049,13 +1138,8 @@ may explain this difference, which is why I found it useful to compare
 outbreak sizes using both descriptive statistics and log-transformed
 regression.
 
-The adjusted analysis suggested that waterborne outbreaks had smaller
-geometric mean illness counts than foodborne outbreaks. This finding
-remained similar after excluding the largest outbreaks.
-
-However, my model explained only about 2% of the variation in log
-illness counts. Other factors, such as pathogens and outbreak settings,
-may help explain differences in outbreak size.
+The adjusted regression model explained only about 2% of the variation
+in log illness counts.
 
 ## 11. Limitations
 

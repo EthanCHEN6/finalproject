@@ -4,10 +4,17 @@
 
 ## 1. Background
 
-I plan to study BMI and blood pressure in NHANES and compare foodborne
-and waterborne outbreak sizes in CDC data. The datasets have different
-units of analysis: participant records and reported outbreaks. I will
-analyze the datasets separately.
+An earlier study using NHANES data found a positive association between
+BMI and systolic blood pressure ([Wu et al. 2017](#ref-Wu2017)). I plan
+to examine this association among adults aged 40–79 using NHANES data.
+
+Another study found that outbreak sizes varied by pathogen ([Wikswo et
+al. 2022](#ref-Wikswo2022)). I plan to use CDC data to compare the sizes
+of foodborne and waterborne outbreaks.
+
+The two datasets have different units of analysis. NHANES contains
+participant records, while the CDC dataset contains reported outbreaks.
+I will analyze the two datasets separately.
 
 ## 2. Research questions
 
@@ -167,3 +174,16 @@ analyses and used ChatGPT to review my final project proposal. It helped
 me to point out anything in the research questions or analysis plans
 that needs correcting. Also help me tidy up the R code and improve the
 grammar after I revise the content.
+
+## References
+
+Wikswo, Mary E., Virginia Roberts, Zachary Marsh, et al. 2022. “Enteric
+Illness Outbreaks Reported Through the National Outbreak Reporting
+System—United States, 2009–2019.” *Clinical Infectious Diseases* 74
+(11): 1906–13. <https://doi.org/10.1093/cid/ciab771>.
+
+Wu, Xiaoyan, Xue Yang, Ruiqi Shan, et al. 2017. “Potential Mediating
+Biomarkers Underlying the Association of Body Mass Index or Waist
+Circumference with Blood Pressure: Results from Three Population-Based
+Studies.” *Scientific Reports* 7: 5364.
+<https://doi.org/10.1038/s41598-017-05677-3>.

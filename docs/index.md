@@ -2,9 +2,18 @@
 
 Yitian(Ethan) Chen · BST260 · Fall 2026
 
-For my final project, I studied the association between BMI and systolic
-blood pressure using NHANES data. I also compared foodborne and
-waterborne outbreak sizes using CDC data.
+I used NHANES data to study the relationship between BMI and systolic
+blood pressure among adults aged 40–79. I found a small positive
+association. After adjusting for age, sex, and race/ethnicity, a
+five-unit increase in BMI was associated with a 0.96 mmHg higher mean
+systolic blood pressure.
+
+I also used CDC data to compare 10,018 foodborne and waterborne
+outbreaks reported between 2009 and 2019. The median number of illnesses
+was 7 for foodborne outbreaks and 4 for waterborne outbreaks. However,
+waterborne outbreaks had a higher average number of illnesses, which may
+be explained by a few large outbreaks. I also noticed a clear seasonal
+pattern in waterborne outbreaks, especially during the summer.
 
 ## Project articles
 
@@ -40,5 +49,4 @@ GitHub Pages publishes the `docs/` folder on `main`.
 ## Course template
 
 This repository is forked from [Vincent Carey’s BST260
-template](https://github.com/vjcitn/bst260project-template). It retains
-the course datasets, instructions, and project suggestions.
+template](https://github.com/vjcitn/bst260project-template).

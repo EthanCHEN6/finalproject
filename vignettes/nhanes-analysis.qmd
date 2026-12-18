@@ -5,15 +5,34 @@ format:
   html:
     toc: true
     embed-resources: true
+    code-fold: true
 vignette: >
   %\VignetteIndexEntry{Association Between BMI and Systolic Blood Pressure}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
+## Abstract
+
+I wanted to see whether adults with higher BMI also
+had higher systolic blood pressure. I used 2,031
+complete records from the 2011–2012 NHANES teaching
+dataset for adults aged 40–79.
+
+After adjusting for age, sex, and race/ethnicity,
+a five-unit increase in BMI was associated with a
+0.96 mmHg higher mean systolic blood pressure
+(95% CI: 0.40–1.53). Overall, I found a small positive
+association between BMI and systolic blood pressure.
+
 ## 1. Introduction
 
-For this project, I wanted to investigate whether higher BMI was associated with higher systolic blood pressure among adults aged 40–79. I also adjusted for age, sex, and race/ethnicity because these variables may be related to both BMI and blood pressure.
+I was interested in how much the relationship between
+BMI and systolic blood pressure would change after
+accounting for age, sex, and race/ethnicity.
+
+I also wanted to see whether this relationship was
+similar for men and women.
 
 ## 2. Data Source
 
@@ -247,8 +266,6 @@ model1 <- lm(BPSysAve ~ BMI5,
              data = nhanes_clean)
 
 summary(model1)
-
-confint(model1)
 ```
 
 ### Adjusted Linear Regression
@@ -261,7 +278,6 @@ model2 <- lm(BPSysAve ~ BMI5 + Age + Sex + Race1,
 
 summary(model2)
 
-confint(model2)
 ```
 
 ### Comparison of the Two Models
