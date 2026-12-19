@@ -5,19 +5,24 @@ Yitian(Ethan) Chen · BST260 · Fall 2026
 
 I used NHANES data to study the relationship between BMI
 and systolic blood pressure among adults aged 40–79.
-I found a small positive association. After adjusting
-for age, sex, and race/ethnicity, a five-unit increase
-in BMI was associated with a 0.96 mmHg higher mean
-systolic blood pressure.
+After adjusting for age, sex, and race/ethnicity,
+a five-unit increase in BMI was associated with a
+0.96 mmHg higher mean systolic blood pressure.
+However, the confidence interval included zero after
+accounting for repeated participant IDs.
+
+![BMI and Systolic Blood Pressure](man/figures/nhanes-bmi-sbp.png)
 
 I also used CDC data to compare 10,018 foodborne and
-waterborne outbreaks reported between 2009 and 2019.
-The median number of illnesses was 7 for foodborne
-outbreaks and 4 for waterborne outbreaks. However,
-waterborne outbreaks had a higher average number of
-illnesses, which may be explained by a few large outbreaks.
-I also noticed a clear seasonal pattern in waterborne
-outbreaks, especially during the summer.
+waterborne outbreaks from 2009 to 2019. The median
+number of illnesses was 7 for foodborne outbreaks
+and 4 for waterborne outbreaks. After adjusting for
+year and region, I found that the geometric mean
+outbreak size was about 25% lower for waterborne
+outbreaks. I also noticed that waterborne outbreaks
+were more common in summer, especially in July.
+
+![Outbreak Size by Transmission Mode](man/figures/cdc-outbreak-size.png)
 
 ## Project articles
 

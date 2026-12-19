@@ -32,9 +32,8 @@ I will analyze the two datasets separately.
 
 I will use
 [`NHANES::NHANES`](https://rdrr.io/pkg/NHANES/man/NHANES.html) from
-version 2.1.0 of the NHANES R package. The variable Gender is renamed to
-Sex for this analysis. The original source is the National Center for
-Health Statistics’ NHANES survey. The [package
+version 2.1.0 of the NHANES R package. The original source is the
+National Center for Health Statistics’ NHANES survey. The [package
 manual](https://cran.r-project.org/web/packages/NHANES/NHANES.pdf)
 describes this as a 10,000-row teaching dataset resampled from
 `NHANESraw`. Repeated IDs are expected, so I will keep them. One row is

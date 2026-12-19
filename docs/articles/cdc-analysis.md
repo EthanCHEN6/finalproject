@@ -13,9 +13,9 @@ outbreaks were more common during the summer, especially in July.
 
 ## 1. Introduction
 
-Foodborne outbreaks were reported much more frequently than waterborne
-outbreaks in the CDC data. I was curious whether foodborne outbreaks
-also tended to be larger.
+An earlier study found that foodborne outbreaks were reported more often
+than waterborne outbreaks ([Wikswo et al. 2022](#ref-Wikswo2022)). I
+wanted to see whether foodborne outbreaks also tended to be larger.
 
 To answer this question, I used the number of reported illnesses per
 outbreak as a measure of outbreak size.
@@ -1177,3 +1177,10 @@ of transmission mode.
 ChatGPT helped me to point out anything in the research questions or
 analysis plans that needs correcting. Also help me tidy up the R code
 and improve the grammar after I revise the content.
+
+## References
+
+Wikswo, Mary E., Virginia Roberts, Zachary Marsh, et al. 2022. “Enteric
+Illness Outbreaks Reported Through the National Outbreak Reporting
+System—United States, 2009–2019.” *Clinical Infectious Diseases* 74
+(11): 1906–13. <https://doi.org/10.1093/cid/ciab771>.

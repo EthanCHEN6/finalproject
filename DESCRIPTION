@@ -21,7 +21,8 @@ Suggests:
     NHANES (>= 2.1.0),
     dplyr,
     ggplot2,
-    tidyr
+    tidyr,
+    sandwich
 License: MIT + file LICENSE
 VignetteBuilder: quarto
 Encoding: UTF-8

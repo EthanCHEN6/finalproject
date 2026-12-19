@@ -1,6 +1,7 @@
 ---
 title: "Comparison of Foodborne and Waterborne Outbreak Sizes"
 author: "Yitian(Ethan) Chen"
+bibliography: refs.bib
 format:
   html:
     toc: true
@@ -27,9 +28,10 @@ more common during the summer, especially in July.
 
 ## 1. Introduction
 
-Foodborne outbreaks were reported much more frequently
-than waterborne outbreaks in the CDC data. I was curious
-whether foodborne outbreaks also tended to be larger.
+An earlier study found that foodborne outbreaks were
+reported more often than waterborne outbreaks
+[@Wikswo2022]. I wanted to see whether foodborne
+outbreaks also tended to be larger.
 
 To answer this question, I used the number of reported
 illnesses per outbreak as a measure of outbreak size.
@@ -667,4 +669,9 @@ The sensitivity analysis supported this finding. However, the results describe a
 
 ChatGPT helped me to point out anything in the research questions or analysis plans that needs correcting. Also help me tidy up the R code and improve the grammar after I revise the content.
 
+
+## References
+
+::: {#refs}
+:::
 

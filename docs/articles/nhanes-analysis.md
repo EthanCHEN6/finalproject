@@ -8,10 +8,15 @@ teaching dataset for adults aged 40–79.
 
 After adjusting for age, sex, and race/ethnicity, a five-unit increase
 in BMI was associated with a 0.96 mmHg higher mean systolic blood
-pressure (95% CI: 0.40–1.53). Overall, I found a small positive
-association between BMI and systolic blood pressure.
+pressure (95% CI: 0.40–1.53). When I accounted for repeated participant
+IDs, the confidence interval became wider (-0.06 to 1.98 mmHg) and
+included zero.
 
 ## 1. Introduction
+
+An earlier study using NHANES data found that people with higher BMI
+tended to have higher systolic blood pressure ([Wu et al.
+2017](#ref-Wu2017)).
 
 I was interested in how much the relationship between BMI and systolic
 blood pressure would change after accounting for age, sex, and
@@ -23,7 +28,7 @@ women.
 ## 2. Data Source
 
 I used the NHANES teaching dataset from the NHANES R package (version
-2.1.0), originally based on survey data from the National Center for
+2.1.4), originally based on survey data from the National Center for
 Health Statistics.
 
 I focused on adults aged 40–79 in the 2011–2012 survey cycle. Records
@@ -60,9 +65,8 @@ dim(nhanes)
 
 ## 3. Data Preparation
 
-I renamed Gender to Sex to stay consistent with my proposal. I then
-filtered the data by survey year and age and selected the variables
-needed for my analysis.
+I selected adults aged 40–79 from the 2011–2012 survey cycle and kept
+the variables needed for my analysis.
 
 Code
 
@@ -520,6 +524,49 @@ The adjusted model explained about 9.9% of the variation in systolic
 blood pressure. These are conventional linear regression confidence
 intervals.
 
+### Sensitivity Analysis for Repeated IDs
+
+Since some participants appeared more than once in the teaching dataset,
+I also calculated cluster-robust standard errors by participant ID.
+
+Code
+
+``` r
+
+n_id <- length(unique(nhanes_clean$ID))
+
+n_id
+```
+
+    [1] 1156
+
+Code
+
+``` r
+
+vcov_id <- sandwich::vcovCL(
+  model2,
+  cluster = nhanes_clean$ID,
+  type = "HC1"
+)
+
+se_id <- sqrt(vcov_id["BMI5", "BMI5"])
+
+critical_value <- qt(0.975, df = n_id - 1)
+
+ci_id <- estimate2 + c(-1, 1) * critical_value * se_id
+
+round(ci_id, 2)
+```
+
+    [1] -0.06  1.98
+
+The 2,031 records represented 1,156 unique participants. The estimated
+association remained the same, but the 95% confidence interval became
+wider (-0.06 to 1.98 mmHg) and included zero. This suggests that the
+evidence for a positive association was weaker after accounting for
+repeated IDs.
+
 ## 8. Model Diagnostics
 
 I used diagnostic plots to check the assumptions of my adjusted linear
@@ -534,7 +581,7 @@ old_par <- par(mfrow = c(2, 2))
 plot(model2, which = c(1, 2, 3, 5))
 ```
 
-![](nhanes-analysis_files/figure-html/unnamed-chunk-16-1.png)
+![](nhanes-analysis_files/figure-html/unnamed-chunk-17-1.png)
 
 Code
 
@@ -726,7 +773,7 @@ ggplot(nhanes_clean,
   theme_minimal()
 ```
 
-![](nhanes-analysis_files/figure-html/unnamed-chunk-22-1.png)
+![](nhanes-analysis_files/figure-html/unnamed-chunk-23-1.png)
 
 The adjusted estimates were 1.274 mmHg for females and 0.445 mmHg for
 males per five-unit increase in BMI. Although the female estimate was
@@ -736,9 +783,10 @@ model without the interaction as my main model.
 
 ## 10. Discussion
 
-I found that the association between BMI and systolic blood pressure
-remained positive after adjustment, but the estimated difference was
-small.
+I found a small positive association between BMI and systolic blood
+pressure after adjustment. However, when I accounted for repeated
+participant IDs, the confidence interval included zero. This made me
+less confident about the association.
 
 BMI alone explained less than 1% of the variation in blood pressure.
 Even after adding age, sex, and race/ethnicity, the R-squared was only
@@ -761,21 +809,21 @@ Third, complete-case analysis may introduce selection bias because the
 included and excluded groups differed in their demographic
 characteristics.
 
-Finally, the teaching dataset contains repeated participant IDs. My
-models assume independent observations and do not account for the
-original survey design. The diagnostic plots also suggest departures
-from normality and constant variance. Therefore, the confidence
-intervals and p-values should be interpreted cautiously.
+Finally, some participants appeared more than once in the dataset. I
+accounted for repeated IDs in my sensitivity analysis, but I did not
+account for the original NHANES survey design. The diagnostic plots also
+suggested that the normality and constant variance assumptions were not
+fully met.
 
 For future work, I would consider additional covariates and use the
 original NHANES survey data with appropriate survey methods.
 
 ## 12. Conclusion
 
-In this analysis, I found a small positive association between BMI and
-systolic blood pressure after adjusting for age, sex, and
-race/ethnicity. The exploratory interaction analysis did not provide
-sufficient evidence that this association differed by sex.
+I found a small positive association between BMI and systolic blood
+pressure after adjustment. However, the confidence interval included
+zero after accounting for repeated participant IDs. I also found little
+evidence that the association differed by sex.
 
 These results should be interpreted as associations within the NHANES
 teaching dataset rather than causal effects.
@@ -788,3 +836,11 @@ analyses and used ChatGPT to review my final project proposal. It helped
 me to point out anything in the research questions or analysis plans
 that needs correcting. Also help me tidy up the R code and improve the
 grammar after I revise the content.
+
+## References
+
+Wu, Xiaoyan, Xue Yang, Ruiqi Shan, et al. 2017. “Potential Mediating
+Biomarkers Underlying the Association of Body Mass Index or Waist
+Circumference with Blood Pressure: Results from Three Population-Based
+Studies.” *Scientific Reports* 7: 5364.
+<https://doi.org/10.1038/s41598-017-05677-3>.
